@@ -15,7 +15,11 @@ def request_error(response):
     
     1) response (HTTP Response) - The HTTP response for the request.
     
-    Optional Arguments: None    
+    Optional Arguments: None   
+    
+    **Returns**
+    
+    An error message if needed.  
     """
     
     status = response.status_code

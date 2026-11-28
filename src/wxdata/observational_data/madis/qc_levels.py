@@ -21,6 +21,12 @@ def qc_level(qc_level):
     'return observations passing levels 1 and 2'
     'return observations passing levels 1 through 3'
     'return observations passing all quality control checks'
+    
+    Optional Arguments: None
+    
+    **Returns**
+    
+    The QC Level for the request URL
     """
     
     qc_levels = {

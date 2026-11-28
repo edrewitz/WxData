@@ -38,6 +38,91 @@ try:
 except Exception as e:
     now = _datetime.utcnow()
 
+def _time_diff(start_time,
+               end_time):
+    
+    """
+    This function finds the difference between the start and end times.
+    
+    Required Arguments: 
+    
+    1) start_time (String or datetime) - The start time for the request. If user enters as a string, must be in 'YYYY-mm-dd HH:MM' format.
+    
+    2) end_time (String or datetime) - The end time for the request. If user enters as a string, must be in 'YYYY-mm-dd HH:MM' format.
+    
+    Optional Arguments: None
+    
+    **Returns**
+    
+    The time difference for the request.     
+    """
+    
+    if type(start_time) == type(now):
+        pass
+    else:
+        start_time = _datetime.strptime(start_time, '%Y-%m-%d %H:%M')
+    
+    if type(end_time) == type(now):
+        pass
+    else:
+        end_time = _datetime.strptime(end_time, '%Y-%m-%d %H:%M')
+        
+    diff = (end_time - start_time).total_seconds() / 60
+    
+    return diff
+
+def _chunk_time(start_time, 
+                end_time):
+    """
+    This function chunks the data for when the user requests a longer window of observations
+    at a minute time interval.
+    
+    1) start_time (String or datetime) - The start time for the request. If user enters as a string, must be in 'YYYY-mm-dd HH:MM' format.
+    
+    2) end_time (String or datetime) - The end time for the request. If user enters as a string, must be in 'YYYY-mm-dd HH:MM' format.
+    
+    Optional Arguments: None
+    
+    **Returns**
+    
+    Time chunks for our request to resolve the 119 minute issue.
+    """
+    
+    max_mins = 119
+    
+    if type(start_time) == type(now):
+        pass
+    else:
+        start_time = _datetime.strptime(start_time, '%Y-%m-%d %H:%M')
+    
+    if type(end_time) == type(now):
+        pass
+    else:
+        end_time = _datetime.strptime(end_time, '%Y-%m-%d %H:%M')
+
+    if end_time <= start_time:
+        return []
+
+    chunks = []
+    current_end = end_time
+
+    while current_end > start_time:
+        # Calculate how many minutes are left between start_time and current_end
+        remaining_mins = (current_end - start_time).total_seconds() / 60
+        
+        # Cap the step size at 119 minutes (or whatever remainder is left)
+        step_mins = min(max_mins, remaining_mins)
+        minbck = -int(step_mins)  # Use -round(step_mins) if dealing with seconds
+        
+        chunks.append((current_end, minbck))
+        
+        # Move the anchor backward for the next iteration
+        current_end -= _timedelta(minutes=step_mins)
+
+    # Reverse so requests execute from oldest to newest
+    return list(reversed(chunks))
+
+
 def _observation_times(start_time,
                        end_time,
                        interval,
@@ -129,7 +214,8 @@ def madis_single_station_timeseries(station_id,
                                     return_pandas_df=True,
                                     convert_temperature=True,
                                     convert_to='fahrenheit',
-                                    notifications="on"):
+                                    notifications="on",
+                                    download_method='chunk'):
     
     """
     This function downloads single station time series observations from the NOAA MADIS API and returns a Pandas.DataFrame of this data.
@@ -146,7 +232,9 @@ def madis_single_station_timeseries(station_id,
     
     1) interval (String) - Default=5. The time interval (i.e. 10 for every 10 minutes).
         This is specific to ASOS stations. For non-ASOS stations, this may need to be changed as 
-        non-ASOS stations report in different intervals (i.e. 10 minute observations)
+        non-ASOS stations report in different intervals (i.e. 10 minute observations).
+        
+        This matters when `download_method='individual'`. 
     
     2) interval_units (String) - Default='minutes'. The units in time for the interval (minutes, hours or days).
     
@@ -436,6 +524,23 @@ def madis_single_station_timeseries(station_id,
         Set convert_to='celsius' for Celsius. 
         
     12) notifications (String) - Default='on'. Notification when a file is downloaded and saved to {path}
+    
+    13) download_method (String) - Default='chunk'. 
+    
+        There are two methods to download the MADIS data:
+    
+        1) chunk
+        2) individual
+        
+        `download_method='individual'` - Downloads each observation individually. 
+        `interval` matters when `download_method='individual'`. 
+        This is recommended when you are downloading a small amount of data.
+        
+        `download_method='chunk'` - Downloads the data in sets of chunks that are 119 minutes each and then
+        a final chunk with the remainder of minutes. The maximum temporal length of an individual download from
+        NOAA's MADIS data server is 119 minutes. When downloading large amounts of data it is highly recommended
+        to set `download_method='chunk'` in order to speed up the download. 
+        
         
     **Returns**
     
@@ -454,61 +559,119 @@ def madis_single_station_timeseries(station_id,
                                 interval,
                                 interval_units)
     
+    
+    time_diff = _time_diff(start_time,
+                           end_time)
+    
     qc_checks = _qc_level(qc_level)
     url_variables = _url_variables(variables)
     
     df_list = []
     
-    for t in times:
-        if proxies == None:
-            response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
-                                     f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
-                                     f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
-                                     f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
-                                     f"{url_variables}")
-            
-            if response.status_code != 200:
-                for i in range(0, 10, 1):
-                    _sleep(60)
-                    response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
-                                            f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
-                                            f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
-                                            f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
-                                            f"{url_variables}")
-                    if response.status_code == 200:
-                        break
-                    else:
-                        i = i
-                        if i >= 9:
-                            _request_error(response)
-        else:
-            response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
-                                     f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
-                                     f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
-                                     f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
-                                     f"{url_variables}",
-                                    proxies=proxies)
-            
-            if response.status_code != 200:
-                for i in range(0, 10, 1):
-                    _sleep(60)
-                    response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
-                                            f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
-                                            f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
-                                            f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
-                                            f"{url_variables}",
-                                            proxies=proxies)
-                    if response.status_code == 200:
-                        break
-                    else:
-                        i = i
-                        if i >= 9:
-                            _request_error(response)
+    if download_method.lower() == 'individual':
+        for t in times:
+            if proxies == None:
+                response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                        f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
+                                        f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                        f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                        f"{url_variables}")
                 
-        soup = _BeautifulSoup(response.content, "html.parser")
-        data = _StringIO(soup.find_all('pre')[0].contents[0])
-        df = _pd.read_csv(data)
-        df_list.append(df)
+                if response.status_code != 200:
+                    for i in range(0, 10, 1):
+                        _sleep(60)
+                        response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                                f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
+                                                f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                                f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                                f"{url_variables}")
+                        if response.status_code == 200:
+                            break
+                        else:
+                            i = i
+                            if i >= 9:
+                                _request_error(response)
+            else:
+                response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                        f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
+                                        f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                        f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                        f"{url_variables}",
+                                        proxies=proxies)
+                
+                if response.status_code != 200:
+                    for i in range(0, 10, 1):
+                        _sleep(60)
+                        response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                                f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck=0&minfwd=0&recwin=3&timefilter=0&dfltrsel=3&"
+                                                f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                                f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                                f"{url_variables}",
+                                                proxies=proxies)
+                        if response.status_code == 200:
+                            break
+                        else:
+                            i = i
+                            if i >= 9:
+                                _request_error(response)
+                    
+            soup = _BeautifulSoup(response.content, "html.parser")
+            data = _StringIO(soup.find_all('pre')[0].contents[0])
+            df = _pd.read_csv(data)
+            df_list.append(df)
+            
+    else:
+        chunks = _chunk_time(start_time, end_time)
+        for t, minbck in chunks:
+            if proxies == None:
+                response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                        f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck={minbck}&minfwd=0&recwin=4&timefilter=0&dfltrsel=3&"
+                                        f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                        f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                        f"{url_variables}")
+                
+                if response.status_code != 200:
+                    for i in range(0, 10, 1):
+                        _sleep(60)
+                        response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                                f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck={minbck}&minfwd=0&recwin=4&timefilter=0&dfltrsel=3&"
+                                                f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                                f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                                f"{url_variables}")
+                        if response.status_code == 200:
+                            break
+                        else:
+                            i = i
+                            if i >= 9:
+                                _request_error(response)
+            else:
+                response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                        f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck={minbck}&minfwd=0&recwin=4&timefilter=0&dfltrsel=3&"
+                                        f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                        f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                        f"{url_variables}",
+                                        proxies=proxies)
+                
+                if response.status_code != 200:
+                    for i in range(0, 10, 1):
+                        _sleep(60)
+                        response = _requests.get(f"https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?"
+                                                f"rdr=&time={t.strftime('%Y%m%d_%H%M')}&minbck={minbck}&minfwd=0&recwin=4&timefilter=0&dfltrsel=3&"
+                                                f"state=CA&latll=0.0&lonll=0.0&latur=90.0&lonur=0.0&stanam={station_id}&stasel=1&"
+                                                f"pvdrsel=0&varsel=1&qctype=0&qcsel={qc_checks}&xml=5&csvmiss=0&"
+                                                f"{url_variables}",
+                                                proxies=proxies)
+                        if response.status_code == 200:
+                            break
+                        else:
+                            i = i
+                            if i >= 9:
+                                _request_error(response)
+                    
+            soup = _BeautifulSoup(response.content, "html.parser")
+            data = _StringIO(soup.find_all('pre')[0].contents[0])
+            df = _pd.read_csv(data)
+            df_list.append(df)
         
     df = _pd.concat(df_list)
     

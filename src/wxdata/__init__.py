@@ -310,7 +310,11 @@ from wxdata.observational_data.radar.nexrad2 import(
 
 # MADIS
 # - Single Station Time Series
-from wxdata.observational_data.madis.single_station_timeseries import madis_single_station_timeseries
+# - Multi-Station Time Series
+from wxdata.observational_data.madis.get_madis_data import(
+    madis_single_station_timeseries,
+    madis_multi_station_timeseries
+)
 
 """
 *********************************************************************************

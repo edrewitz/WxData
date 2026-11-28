@@ -429,5 +429,7 @@ def clean_data(df):
                 and converted_non_null == original_non_null
             ):
                 df[col] = converted.astype(float)
+    
+    df = df.sort_values(by='observation date')
         
     return df

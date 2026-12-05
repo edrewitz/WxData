@@ -544,6 +544,7 @@ title: MADIS CLI
 Change 'default' to 'custom_file_name.csv' for manual file naming.
 
 *For Multi-Station*
+
  If `query_type='state'` -> `filename = {STATE}-{START_TIME}-{END_TIME}.csv`
  
  If `query_type='latlon' -> `filename = bounding_box-{SW_LAT}-{SW_LON}-{NE_LAT}-{NE_LON}-{START_TIME}-{END_TIME}.csv`

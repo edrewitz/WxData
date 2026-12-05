@@ -53,6 +53,7 @@ wxdata-woof-nam = "wxdata.woof_nam_cli:main"
 wxdata-ndfd = "wxdata.ndfd_cli:main"
 wxdata-soundings = "wxdata.soundings_cli:main"
 wxdata-metars = "wxdata.metars_cli:main"
+wxdata-madis = "wxdata.madis_cli:main"
 wxdata-nexrad2 = "wxdata.nexrad2_cli:main"
 
 [build-system]

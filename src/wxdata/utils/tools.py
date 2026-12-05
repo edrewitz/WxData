@@ -17,6 +17,8 @@ import numpy as _np
 import os as _os
 
 from metpy.interpolate import cross_section as _cross_section
+from xarray.indexes import NDPointIndex as _NDPointIndex
+
 
 def linear_anti_aliasing(x, 
                          y, 
@@ -128,7 +130,8 @@ def pixel_query(ds,
                 coord_names=['latitude',
                             'longitude'],
                 proxies=None,
-               grid_mapping_name='latitude_longitude'):
+               grid_mapping_name='latitude_longitude',
+               has_xy_dims=False):
     
     """
     This function queries for the nearest pixel to a user specified point of (latitude/longitude). 
@@ -165,6 +168,8 @@ def pixel_query(ds,
        
     6) grid_mapping_name (String) - Default='latitude_longitude'. The name of the grid mapping system
     
+    7) has_xy_dims (Boolean) - Default=False. When using data that has x and y dimensions: `lon(x,y)` and `lat(x,y)` set `has_xy_dims=True`.
+    
     **Returns**
     
     An xarray.array for the pixel closest to the user specified coordinates or ASOS station.    
@@ -174,6 +179,14 @@ def pixel_query(ds,
         ds = ds.metpy.parse_cf()
     except Exception as e:
         ds.metpy.assign_crs(grid_mapping_name=grid_mapping_name)
+
+    if has_xy_dims == True:
+        ds = ds.set_xindex(
+            [coord_names[0], coord_names[1]],
+            _NDPointIndex
+        )
+    else:
+        pass
     
     if station_id == None:
         
@@ -196,7 +209,7 @@ def pixel_query(ds,
         else:
             ds = ds.sel(easting=longitude, northing=latitude, method='nearest')
             
-    return ds       
+    return ds    
 
 
 def line_query(ds, 

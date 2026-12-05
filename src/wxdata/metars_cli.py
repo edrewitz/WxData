@@ -43,7 +43,7 @@ def metar_data():
 # ---------------------------------------------------------------------
 @metar_data.group(name='fetch')
 def metars():
-    """
+    r"""
     METAR Observations Soundings Client
     
     ***Valid Commands***

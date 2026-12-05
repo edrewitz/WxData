@@ -10,7 +10,8 @@ def pixel_query(ds,
                 coord_names=['latitude',
                             'longitude'],
                 proxies=None,
-               grid_mapping_name='latitude_longitude'):
+               grid_mapping_name='latitude_longitude',
+               has_xy_dims=False):
 ```
 This function queries for the nearest pixel to a user specified point of (latitude/longitude). 
 
@@ -45,6 +46,8 @@ Optional Arguments:
    This is in the event the user needs to download the list of airports when the mode is set to station coordinates.
    
 6) grid_mapping_name (String) - Default='latitude_longitude'. The name of the grid mapping system
+
+7) has_xy_dims (Boolean) - Default=False. When using data that has x and y dimensions: `lon(x,y)` and `lat(x,y)` set `has_xy_dims=True`.
 
 **Returns**
 

@@ -22,7 +22,7 @@ def _command_error_message():
     """Error Message For Invalid Commands OR No Data Available"""
     
     print(f"\n\nInvalid Command Error: User Entered An Invalid Command.")
-    print(f"Please visit: https://edrewitz.github.io/WxData/METAR%20CLI for full detailed documentation.")
+    print(f"Please visit: https://edrewitz.github.io/WxData/MADIS%20CLI for full detailed documentation.")
     
 def _parse_proxy(value):
     if value is None:
@@ -559,7 +559,7 @@ def madis():
         
         'raw metar message'
         
-        See https://edrewitz.github.io/WxData/GFS0P25%20CLI for available variables.
+        See https://edrewitz.github.io/WxData/MADIS%20CLI for available variables.
         
     -qc = Quality Control Level. Default='return observations passing all quality control checks'.
     
@@ -1161,7 +1161,7 @@ def madis():
                     
                     'raw metar message'
                   
-                  See https://edrewitz.github.io/WxData/GFS0P25%20CLI for available variables."""
+                  See https://edrewitz.github.io/WxData/MADIS%20CLI for available variables."""
                   
                   )
 )
@@ -1836,7 +1836,7 @@ def single_time_series(station_id,
                     
                     'raw metar message'
                   
-                  See https://edrewitz.github.io/WxData/GFS0P25%20CLI for available variables."""
+                  See https://edrewitz.github.io/WxData/MADIS%20CLI for available variables."""
                   
                   )
 )

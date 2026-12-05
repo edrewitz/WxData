@@ -19,10 +19,7 @@ from wxdata.utils.file_funcs import(
 
 from wxdata.utils.warnings import eccodes_warning as _eccodes_warning
 from wxdata.utils.exceptions import eccodes_error_message as _eccodes_error_message
-from wxdata.utils.coords import(
-    shift_longitude as _shift_longitude,
-    convert_lon as _convert_lon
-)
+from wxdata.utils.coords import shift_longitude as _shift_longitude
 
 _eccodes_warning()
 _sys.tracebacklimit = 0
@@ -224,9 +221,6 @@ def primary_gfs_post_processing(path,
     # Returns an Error if pip was unable to install eccodes - This is an issue in latest versions of Python (>= 3.14)
     _eccodes_error_message()
     
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                 eastern_bound)
-    
     _clear_idx_files_in_path(path)
     files = _sorted_paths(path)
     try:
@@ -237,10 +231,12 @@ def primary_gfs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                    latitude=slice(northern_bound, southern_bound, 1))
+                            backend_kwargs={"indexpath": ""})
         
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(northern_bound, southern_bound, 1))
     except Exception as e:
         pass
     
@@ -752,9 +748,6 @@ def secondary_gfs_post_processing(path,
     # Returns an Error if pip was unable to install eccodes - This is an issue in latest versions of Python (>= 3.14)
     _eccodes_error_message()
     
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                 eastern_bound)
-    
     _clear_idx_files_in_path(path)
     files = _sorted_paths(path)
 
@@ -766,10 +759,12 @@ def secondary_gfs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                latitude=slice(northern_bound, southern_bound, 1))
+                            backend_kwargs={"indexpath": ""})
         
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(northern_bound, southern_bound, 1))
     except Exception as e:
         pass
     

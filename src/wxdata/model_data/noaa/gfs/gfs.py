@@ -499,7 +499,7 @@ def _gfs_0p25_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin) 
                 
-            elif i >= 10 and i < (99 + step):
+            elif i >= 10 and i < 102:
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2.0p25.f0{i}",
                                             f"{url}gfs.t{run}z.pgrb2.0p25.f0{i}.idx",
                                             variables,

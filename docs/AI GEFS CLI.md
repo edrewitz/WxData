@@ -6,7 +6,7 @@ title: AIGEFS CLI
 
 ***Valid Commands***
 
--c = Category (Default=mean).
+**-c** = Category (Default=mean).
 
   ***Valid categories***
   
@@ -16,25 +16,25 @@ title: AIGEFS CLI
   
   3) spread
   
--f = Final Forecast Hour (Default=384).
+**-f** = Final Forecast Hour (Default=384).
 
--m = Members.
+**-m** = Members.
 
   The individual ensemble members to select. Defaults to all 30 members.
   
   This is only necessary when category=members -> `-c members`
   
--cr = Clear Recycle Bin. (Default=False)
+**-cr** = Clear Recycle Bin. (Default=False)
 
 To clear your recycle bin with each run of the script set to True.
 
--cdir = Custom Directory (Default=None).
+**-cdir** = Custom Directory (Default=None).
 
 When set to None, the default file path is used. 
 
 Change this if you want your directories set up differently.
 
--cd = Clear Data (Default=False).
+**-cd** = Clear Data (Default=False).
   
 When set to False the scanner safeguard that prevents repetative downloads is enabled.
 Set -cd False to disable this safety feature.
@@ -43,7 +43,7 @@ WARNING: When this feature is disabled and the user submits too many requests in
 being rate-limited by the data server. If the user gets rate-limited, the user should wait approximately 5-10 minutes and
 retry downloading the data. 
 
--s = Source (Default=noaa). 
+**-s** = Source (Default=noaa). 
 
 Selects the primary data server to use.
 If the primary server is unavailable the client will rotate and try other servers.
@@ -54,15 +54,15 @@ noaa - NCEP/NOMADS
 
 aws - Amazon Web Services
 
--ct = Convert Temperature (Default=True).
+**-ct** = Convert Temperature (Default=True).
 
 When set to True any temperature fields are converted from Kelvin to either Celsius or Fahrenheit.
 
--tu = Temperature Units (Default=Celsius).
+**-tu** = Temperature Units (Default=Celsius).
 
 When -ct True this is where you declare the units for temperature to be converted to. 
 
--lt = Level Type (Default=pressure).
+**-lt** = Level Type (Default=pressure).
 
 This corresponds to the type of level.
 
@@ -76,17 +76,17 @@ iii) height_above_ground
 
 iv) mean sea level
 
--l = Levels (hPa) (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 100, 50, 10])
+**-l** = Levels (hPa) (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 100, 50, 10])
 
--wb = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
+**-wb** = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
 
--eb = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
+**-eb** = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
 
--nb = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
+**-nb** = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
 
--sb = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
+**-sb** = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
 
--v = Variables(Default=['geopotential_height', 'specific humidity', 'temperature', 'u-component_of_wind', 'v-component_of_wind', 'vertical_velocity']) 
+**-v** = Variables(Default=['geopotential_height', 'specific humidity', 'temperature', 'u-component_of_wind', 'v-component_of_wind', 'vertical_velocity']) 
                     
 The list of variables the user wants to query.
  
@@ -146,21 +146,21 @@ The list of variables the user wants to query.
 
 '2m_temperature'
 
---process This flag when set to True will process the data in addition to downloading the data. (Default=True)
+**--process** This flag when set to True will process the data in addition to downloading the data. (Default=True)
 
---proxy = Proxy Server (Default=None).
+**--proxy** = Proxy Server (Default=None).
 
 Client assumes user is not trying to download data through a proxy server.
 
 If you are using a proxy server you can define it by using `--proxy https://proxy-server-address:proxy-server-port`
 
---netcdf = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
+**--netcdf** = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
 
 ***Additional Relevant Flags when --netcdf True***
 
---ncdir = Defines the local directory where the netCDF (.nc) file saves to. (Default=AIGEFS/NETCDF). 
+**--ncdir** = Defines the local directory where the netCDF (.nc) file saves to. (Default=AIGEFS/NETCDF). 
 
---ncfname = Defines the filename for the netCDF (.nc) file. (Default=aigefs.nc)
+**--ncfname** = Defines the filename for the netCDF (.nc) file. (Default=aigefs.nc)
 
 ***Complex Example***
 

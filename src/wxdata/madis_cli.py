@@ -22,7 +22,7 @@ def _command_error_message():
     """Error Message For Invalid Commands OR No Data Available"""
     
     print(f"\n\nInvalid Command Error: User Entered An Invalid Command.")
-    print(f"Please visit: https://edrewitz.github.io/WxData/METAR%20CLI for full detailed documentation.")
+    print(f"Please visit: https://edrewitz.github.io/WxData/MADIS%20CLI for full detailed documentation.")
     
 def _parse_proxy(value):
     if value is None:
@@ -77,9 +77,9 @@ def madis():
         
     ***Universal Commands***
     
-    -s = Start Time. Start Time in 'YYYY-mm-dd HH:MM' format
+    -s = Start Time. Start Time in 'YYYY-mm-dd_HH:MM' format
     
-    -e = End Time. End Time in 'YYYY-mm-dd HH:MM' format
+    -e = End Time. End Time in 'YYYY-mm-dd_HH:MM' format
     
     -i = Interval. Default=5. 
             
@@ -103,463 +103,463 @@ def madis():
                                             
         ***Variables***
         
-        'dew point temperature'
-        
-        'dew point temperature - 15 minute observation'
-        
-        'dew point temperature - 1 hour average'
-        
-        'dew point temperature change - 1 hour'
-        
-        'relative humidity'
-        
-        'relative humidity - 15 minute observation'
-        
-        'relative humidity - 1 hour average'
-        
-        'relative humidity change - 1 hour'
-        
-        'water vapor mixing ratio'
-        
-        'water vapor mixing ratio - 15 minute observation'
-        
-        'water vapor mixing ratio change - 1 hour'
-        
-        'specific humidity'
-        
-        'specific humidity - 15 minute observation'
-        
-        'specific humidity - 1 hour average'
-        
-        'specific humidity change - 1 hour'
-        
-        'dew point depression'
-        
-        'dew point depression - 15 minute observation'
-        
-        'dew point depression - 1 hour average'
-        
-        'dew point depression change - 1 hour'
-        
-        'absolute humidity'
-        
-        'absolute humidity - 15 minute observation'
-        
-        'absolute humidity - 1 hour average'
-        
-        'absolute humidity change - 1 hour'
-        
+        'dew_point_temperature'
+
+        'dew_point_temperature_-_15_minute_observation'
+
+        'dew_point_temperature_-_1_hour_average'
+
+        'dew_point_temperature_change_-_1_hour'
+
+        'relative_humidity'
+
+        'relative_humidity_-_15_minute_observation'
+
+        'relative_humidity_-_1_hour_average'
+
+        'relative_humidity_change_-_1_hour'
+
+        'water_vapor_mixing_ratio'
+
+        'water_vapor_mixing_ratio_-_15_minute_observation'
+
+        'water_vapor_mixing_ratio_change_-_1_hour'
+
+        'specific_humidity'
+
+        'specific_humidity_-_15_minute_observation'
+
+        'specific_humidity_-_1_hour_average'
+
+        'specific_humidity_change_-_1_hour'
+
+        'dew_point_depression'
+
+        'dew_point_depression_-_15_minute_observation'
+
+        'dew_point_depression_-_1_hour_average'
+
+        'dew_point_depression_change_-_1_hour'
+
+        'absolute_humidity'
+
+        'absolute_humidity_-_15_minute_observation'
+
+        'absolute_humidity_-_1_hour_average'
+
+        'absolute_humidity_change_-_1_hour'
+
         'altimeter'
-        
-        'altimeter - 15 minute observation'
-        
-        'altimeter change - 1 hour'
-        
-        'pressure change - 3 hour'
-        
-        'character of pressure change - 3 hour'
-        
-        'sea level pressure'
-        
-        'station pressure'
-        
-        'station pressure - 15 minute observation'
-        
+
+        'altimeter_-_15_minute_observation'
+
+        'altimeter_change_-_1_hour'
+
+        'pressure_change_-_3_hour'
+
+        'character_of_pressure_change_-_3_hour'
+
+        'sea_level_pressure'
+
+        'station_pressure'
+
+        'station_pressure_-_15_minute_observation'
+
         'temperature'
-        
-        'temperature - 15 minute observation'
-        
-        'temperature - 1 hour average'
-        
-        'temperature change - 1 hour'
-        
-        'virtual temperature'
-        
-        'virtual temperature - 15 minute observation'
-        
-        'virtual temperature - 1 hour average'
-        
-        'virtual temperature change - 1 hour'
-        
-        'wind direction'
-        
-        'wind direction - 15 minute average'
-        
-        'wind direction - 1 hour average'
-        
-        'wind direction - 24 hour average'
-        
-        'wind direction mean vector - 15 minute'
-        
-        'wind direction standard deviation - 15 minute'
-        
-        'mean unit vector wind direction - 15 minute'
-        
-        'wind speed'
-        
-        'wind speed - 15 minute observation'
-        
-        'wind speed - 1 hour average'
-        
-        'wind speed - 24 hour average'
-        
-        'wind speed standard deviation - 15 minute'
-        
-        'u-component of wind'
-        
-        'u-component of wind - 1 hour average'
-        
-        'u-component of wind - 24 hour average'
-        
-        'u-component of wind mean unit vector wind - 15 minute'
-        
-        'u-component of wind standard deviation - 15 minute'
-        
-        'v-component of wind'
-        
-        'v-component of wind - 1 hour average'
-        
-        'v-component of wind - 24 hour average'
-        
-        'v-component of wind mean unit vector wind - 15 minute'
-        
-        'v-component of wind standard deviation - 15 minute'
-        
+
+        'temperature_-_15_minute_observation'
+
+        'temperature_-_1_hour_average'
+
+        'temperature_change_-_1_hour'
+
+        'virtual_temperature'
+
+        'virtual_temperature_-_15_minute_observation'
+
+        'virtual_temperature_-_1_hour_average'
+
+        'virtual_temperature_change_-_1_hour'
+
+        'wind_direction'
+
+        'wind_direction_-_15_minute_average'
+
+        'wind_direction_-_1_hour_average'
+
+        'wind_direction_-_24_hour_average'
+
+        'wind_direction_mean_vector_-_15_minute'
+
+        'wind_direction_standard_deviation_-_15_minute'
+
+        'mean_unit_vector_wind_direction_-_15_minute'
+
+        'wind_speed'
+
+        'wind_speed_-_15_minute_observation'
+
+        'wind_speed_-_1_hour_average'
+
+        'wind_speed_-_24_hour_average'
+
+        'wind_speed_standard_deviation_-_15_minute'
+
+        'u-component_of_wind'
+
+        'u-component_of_wind_-_1_hour_average'
+
+        'u-component_of_wind_-_24_hour_average'
+
+        'u-component_of_wind_mean_unit_vector_wind_-_15_minute'
+
+        'u-component_of_wind_standard_deviation_-_15_minute'
+
+        'v-component_of_wind'
+
+        'v-component_of_wind_-_1_hour_average'
+
+        'v-component_of_wind_-_24_hour_average'
+
+        'v-component_of_wind_mean_unit_vector_wind_-_15_minute'
+
+        'v-component_of_wind_standard_deviation_-_15_minute'
+
         'visibility'
-        
-        'vertical visibility'
-        
-        'wmo station number'
-        
-        'station elevation'
-        
+
+        'vertical_visibility'
+
+        'wmo_station_number'
+
+        'station_elevation'
+
         'latitude'
-        
+
         'longitude'
-        
-        'data platform type'
-        
-        'platform true direction'
-        
-        'platform true speed'
-        
-        'correction flag'
-        
-        'total precipitation'
-        
-        'accumulated precipitation - 5 minute'
-        
-        'accumulated precipitation - 15 minute'
-        
-        'accumulated precipitation - 1 hour'
-        
-        'accumulated precipitation - 1 hour ASOS start time'
-        
-        'accumulated precipitation - 3 hour'
-        
-        'accumulated precipitation - 6 hour'
-        
-        'accumulated precipitation - 12 hour'
-        
-        'accumulated precipitation - 18 hour'
-        
-        'accumulated precipitation - 24 hour'
-        
-        'accumulated precipitation - monthly'
-        
-        'accumulated precipitation - since local midnight'
-        
-        'accumulated precipitation - since utc midnight'
-        
-        'accumulated precipitation - yesterday local calendar day'
-        
-        'accumulated precipitation - user-defined day'
-        
-        'user-defined day start - HHMM'
-        
-        'precipitation rate'
-        
-        'precipitation intensity'
-        
-        'precipitation type'
-        
-        'sky cover layer base'
-        
-        'height of the lowest cloud layer'
-        
-        'low level cloud type'
-        
-        'middle level cloud type'
-        
-        'high level cloud type'
-        
-        'fraction of sky covered by clouds'
-        
-        'minimum temperature - 24 hour'
-        
-        'maximum temperature - 24 hour'
-        
-        'fuel moisture'
-        
-        'fuel temperature'
-        
-        'soil moisture tension'
-        
-        'soil moisture percent'
-        
-        'soil moisture percent - 2 inch'
-        
-        'soil moisture percent - 4 inch'
-        
-        'soil moisture percent - 8 inch'
-        
-        'soil moisture percent - 20 inch'
-        
-        'soil moisture percent - 40 inch'
-        
-        'soil temperature'
-        
-        'soil temperature - 2 inch'
-        
-        'soil temperature - 4 inch'
-        
-        'soil temperature - 8 inch'
-        
-        'soil temperature - 20 inch'
-        
-        'soil temperature - 40 inch'
-        
-        'wind direction at gust'
-        
-        'wind gust'
-        
-        'maximum wind direction'
-        
-        'wind direction at hourly maximum wind speed'
-        
-        'maximum wind speed'
-        
-        'maximum wind speed - 1 hour'
-        
-        'maximum wind speed - 24 hour'
-        
-        'direction of primary swell waves'
-        
-        'primary swell wave height'
-        
-        'primary swell wave period'
-        
-        'direction of secondary swell waves'
-        
-        'secondary swell wave height'
-        
-        'secondary swell wave period'
-        
-        'sea surface temperature'
-        
-        'tidal departure from predicted level'
-        
-        'tide indicator'
-        
-        'wave height'
-        
-        'wave period'
-        
-        'wave steepness'
-        
-        'wind wave period'
-        
-        'wind wave height'
-        
-        'high resolution wave height'
-        
-        'equivalent wind speed at 10m'
-        
-        'equivalent wind speed at 20m'
-        
-        'snow cover'
-        
-        'snowfall - 6 hour'
-        
-        'snowfall - 24 hour'
-        
-        'diffuse solar radiation - instantaneous'
-        
-        'diffuse solar radiation - 5 minute average'
-        
-        'diffuse solar radiation - 15 minute average'
-        
-        'diffuse solar radiation - 1 hour average'
-        
-        'diffuse solar radiation - 24 hour average'
-        
-        'direct solar radiation - instantaneous'
-        
-        'direct solar radiation - 5 minute average'
-        
-        'direct solar radiation - 15 minute average'
-        
-        'direct solar radiation - 1 hour average'
-        
-        'direct solar radiation - 24 hour average'
-        
-        'global solar radiation - instantaneous'
-        
-        'global solar radiation - 5 minute average'
-        
-        'global solar radiation - 15 minute average'
-        
-        'global solar radiation - 1 hour average'
-        
-        'global solar radiation - 24 hour average'
-        
-        'photosynthetically active radiation'
-        
-        'solar radiation - unknown type'
-        
-        'dew point from tenths of a degree celsius'
-        
-        'temperature from tenths of a degree celsius'
-        
-        'wet bulb temperature'
-        
-        'gpsmet precipitable water vapor'
-        
-        'gpsmet total signal delay'
-        
-        'gpsmet dry signal delay'
-        
-        'gpsmet wet signal delay'
-        
-        'gpsmet mean weighted temperature'
-        
-        'gpsmet formal error'
-        
-        'gpsmet wet delay mapping function'
-        
-        'road temperature - sensor 1'
-        
-        'road temperature - sensor 2'
-        
-        'road temperature - sensor 3'
-        
-        'road temperature - sensor 4'
-        
-        'road liquid freeze temperature - sensor 1'
-        
-        'road liquid freeze temperature - sensor 2'
-        
-        'road liquid freeze temperature - sensor 3'
-        
-        'road liquid freeze temperature - sensor 4'
-        
-        'road liquid chem factor - sensor 1'
-        
-        'road liquid chem factor - sensor 2'
-        
-        'road liquid chem factor - sensor 3'
-        
-        'road liquid chem factor - sensor 4'
-        
-        'road liquid chem percent - sensor 1'
-        
-        'road liquid chem percent - sensor 2'
-        
-        'road liquid chem percent - sensor 3'
-        
-        'road liquid chem percent - sensor 4'
-        
-        'road liquid ice percent - sensor 1'
-        
-        'road liquid ice percent - sensor 2'
-        
-        'road liquid ice percent - sensor 3'
-        
-        'road liquid ice percent - sensor 4'
-        
-        'road liquid depth - sensor 1'
-        
-        'road liquid depth - sensor 2'
-        
-        'road liquid depth - sensor 3'
-        
-        'road liquid depth - sensor 4'
-        
-        'road state - sensor 1'
-        
-        'road state - sensor 2'
-        
-        'road state - sensor 3'
-        
-        'road state - sensor 4'
-        
-        'road sub-surface temperature - sensor 1'
-        
-        'road sub-surface temperature - sensor 2'
-        
-        'road sub-surface temperature - sensor 3'
-        
-        'road sub-surface temperature - sensor 4'
-        
-        'battery voltage'
-        
-        'secondary battery voltage'
-        
-        'river stage'
-        
-        'station specific number 1'
-        
-        'station specific number 2'
-        
-        'commissioned status'
-        
-        'station quality indicator'
-        
-        'door open-closed indicator'
-        
-        'rim heating on-off indicator'
-        
-        'precipitation bucket level'
-        
-        'precipitation rim temperature'
-        
-        'vibrating wire depth - 1'
-        
-        'vibrating wire depth - 2'
-        
-        'vibrating wire depth - 3'
-        
-        'water elevation relative to mean lower low water'
-        
-        'number of observation - 15 minute'
-        
-        'average seconds between observations in 15 minute period'
-        
-        'number of sky cover observations'
-        
-        'automated station type'
-        
-        'report type'
-        
-        'present weather'
-        
-        'sky cover'
-        
-        'station location'
-        
+
+        'data_platform_type'
+
+        'platform_true_direction'
+
+        'platform_true_speed'
+
+        'correction_flag'
+
+        'total_precipitation'
+
+        'accumulated_precipitation_-_5_minute'
+
+        'accumulated_precipitation_-_15_minute'
+
+        'accumulated_precipitation_-_1_hour'
+
+        'accumulated_precipitation_-_1_hour_ASOS_start_time'
+
+        'accumulated_precipitation_-_3_hour'
+
+        'accumulated_precipitation_-_6_hour'
+
+        'accumulated_precipitation_-_12_hour'
+
+        'accumulated_precipitation_-_18_hour'
+
+        'accumulated_precipitation_-_24_hour'
+
+        'accumulated_precipitation_-_monthly'
+
+        'accumulated_precipitation_-_since_local_midnight'
+
+        'accumulated_precipitation_-_since_utc_midnight'
+
+        'accumulated_precipitation_-_yesterday_local_calendar_day'
+
+        'accumulated_precipitation_-_user-defined_day'
+
+        'user-defined_day_start_-_HHMM'
+
+        'precipitation_rate'
+
+        'precipitation_intensity'
+
+        'precipitation_type'
+
+        'sky_cover_layer_base'
+
+        'height_of_the_lowest_cloud_layer'
+
+        'low_level_cloud_type'
+
+        'middle_level_cloud_type'
+
+        'high_level_cloud_type'
+
+        'fraction_of_sky_covered_by_clouds'
+
+        'minimum_temperature_-_24_hour'
+
+        'maximum_temperature_-_24_hour'
+
+        'fuel_moisture'
+
+        'fuel_temperature'
+
+        'soil_moisture_tension'
+
+        'soil_moisture_percent'
+
+        'soil_moisture_percent_-_2_inch'
+
+        'soil_moisture_percent_-_4_inch'
+
+        'soil_moisture_percent_-_8_inch'
+
+        'soil_moisture_percent_-_20_inch'
+
+        'soil_moisture_percent_-_40_inch'
+
+        'soil_temperature'
+
+        'soil_temperature_-_2_inch'
+
+        'soil_temperature_-_4_inch'
+
+        'soil_temperature_-_8_inch'
+
+        'soil_temperature_-_20_inch'
+
+        'soil_temperature_-_40_inch'
+
+        'wind_direction_at_gust'
+
+        'wind_gust'
+
+        'maximum_wind_direction'
+
+        'wind_direction_at_hourly_maximum_wind_speed'
+
+        'maximum_wind_speed'
+
+        'maximum_wind_speed_-_1_hour'
+
+        'maximum_wind_speed_-_24_hour'
+
+        'direction_of_primary_swell_waves'
+
+        'primary_swell_wave_height'
+
+        'primary_swell_wave_period'
+
+        'direction_of_secondary_swell_waves'
+
+        'secondary_swell_wave_height'
+
+        'secondary_swell_wave_period'
+
+        'sea_surface_temperature'
+
+        'tidal_departure_from_predicted_level'
+
+        'tide_indicator'
+
+        'wave_height'
+
+        'wave_period'
+
+        'wave_steepness'
+
+        'wind_wave_period'
+
+        'wind_wave_height'
+
+        'high_resolution_wave_height'
+
+        'equivalent_wind_speed_at_10m'
+
+        'equivalent_wind_speed_at_20m'
+
+        'snow_cover'
+
+        'snowfall_-_6_hour'
+
+        'snowfall_-_24_hour'
+
+        'diffuse_solar_radiation_-_instantaneous'
+
+        'diffuse_solar_radiation_-_5_minute_average'
+
+        'diffuse_solar_radiation_-_15_minute_average'
+
+        'diffuse_solar_radiation_-_1_hour_average'
+
+        'diffuse_solar_radiation_-_24_hour_average'
+
+        'direct_solar_radiation_-_instantaneous'
+
+        'direct_solar_radiation_-_5_minute_average'
+
+        'direct_solar_radiation_-_15_minute_average'
+
+        'direct_solar_radiation_-_1_hour_average'
+
+        'direct_solar_radiation_-_24_hour_average'
+
+        'global_solar_radiation_-_instantaneous'
+
+        'global_solar_radiation_-_5_minute_average'
+
+        'global_solar_radiation_-_15_minute_average'
+
+        'global_solar_radiation_-_1_hour_average'
+
+        'global_solar_radiation_-_24_hour_average'
+
+        'photosynthetically_active_radiation'
+
+        'solar_radiation_-_unknown_type'
+
+        'dew_point_from_tenths_of_a_degree_celsius'
+
+        'temperature_from_tenths_of_a_degree_celsius'
+
+        'wet_bulb_temperature'
+
+        'gpsmet_precipitable_water_vapor'
+
+        'gpsmet_total_signal_delay'
+
+        'gpsmet_dry_signal_delay'
+
+        'gpsmet_wet_signal_delay'
+
+        'gpsmet_mean_weighted_temperature'
+
+        'gpsmet_formal_error'
+
+        'gpsmet_wet_delay_mapping_function'
+
+        'road_temperature_-_sensor_1'
+
+        'road_temperature_-_sensor_2'
+
+        'road_temperature_-_sensor_3'
+
+        'road_temperature_-_sensor_4'
+
+        'road_liquid_freeze_temperature_-_sensor_1'
+
+        'road_liquid_freeze_temperature_-_sensor_2'
+
+        'road_liquid_freeze_temperature_-_sensor_3'
+
+        'road_liquid_freeze_temperature_-_sensor_4'
+
+        'road_liquid_chem_factor_-_sensor_1'
+
+        'road_liquid_chem_factor_-_sensor_2'
+
+        'road_liquid_chem_factor_-_sensor_3'
+
+        'road_liquid_chem_factor_-_sensor_4'
+
+        'road_liquid_chem_percent_-_sensor_1'
+
+        'road_liquid_chem_percent_-_sensor_2'
+
+        'road_liquid_chem_percent_-_sensor_3'
+
+        'road_liquid_chem_percent_-_sensor_4'
+
+        'road_liquid_ice_percent_-_sensor_1'
+
+        'road_liquid_ice_percent_-_sensor_2'
+
+        'road_liquid_ice_percent_-_sensor_3'
+
+        'road_liquid_ice_percent_-_sensor_4'
+
+        'road_liquid_depth_-_sensor_1'
+
+        'road_liquid_depth_-_sensor_2'
+
+        'road_liquid_depth_-_sensor_3'
+
+        'road_liquid_depth_-_sensor_4'
+
+        'road_state_-_sensor_1'
+
+        'road_state_-_sensor_2'
+
+        'road_state_-_sensor_3'
+
+        'road_state_-_sensor_4'
+
+        'road_sub-surface_temperature_-_sensor_1'
+
+        'road_sub-surface_temperature_-_sensor_2'
+
+        'road_sub-surface_temperature_-_sensor_3'
+
+        'road_sub-surface_temperature_-_sensor_4'
+
+        'battery_voltage'
+
+        'secondary_battery_voltage'
+
+        'river_stage'
+
+        'station_specific_number_1'
+
+        'station_specific_number_2'
+
+        'commissioned_status'
+
+        'station_quality_indicator'
+
+        'door_open-closed_indicator'
+
+        'rim_heating_on-off_indicator'
+
+        'precipitation_bucket_level'
+
+        'precipitation_rim_temperature'
+
+        'vibrating_wire_depth_-_1'
+
+        'vibrating_wire_depth_-_2'
+
+        'vibrating_wire_depth_-_3'
+
+        'water_elevation_relative_to_mean_lower_low_water'
+
+        'number_of_observation_-_15_minute'
+
+        'average_seconds_between_observations_in_15_minute_period'
+
+        'number_of_sky_cover_observations'
+
+        'automated_station_type'
+
+        'report_type'
+
+        'present_weather'
+
+        'sky_cover'
+
+        'station_location'
+
         'subprovider'
+
+        'time_of_24-hour_minimum_temperature'
+
+        'time_of_24-hour_maximum_temperature'
+
+        'first_observation_time_in_15_minute_period'
+
+        'last_observation_time_in_15_minute_period'
+
+        'raw_metar_message'
         
-        'time of 24-hour minimum temperature'
-        
-        'time of 24-hour maximum temperature'
-        
-        'first observation time in 15 minute period'
-        
-        'last observation time in 15 minute period'
-        
-        'raw metar message'
-        
-        See https://edrewitz.github.io/WxData/GFS0P25%20CLI for available variables.
+        See https://edrewitz.github.io/WxData/MADIS%20CLI for available variables.
         
     -qc = Quality Control Level. Default='return observations passing all quality control checks'.
     
@@ -593,6 +593,7 @@ def madis():
         Change 'default' to 'custom_file_name.csv' for manual file naming.
     
         ***For Multi-Station***
+        
          If `query_type='state'` -> `filename = {STATE}-{START_TIME}-{END_TIME}.csv`
          
          If `query_type='latlon' -> `filename = bounding_box-{SW_LAT}-{SW_LON}-{NE_LAT}-{NE_LON}-{START_TIME}-{END_TIME}.csv`
@@ -705,463 +706,463 @@ def madis():
                                                         
                     ***Variables***
                     
-                    'dew point temperature'
-                    
-                    'dew point temperature - 15 minute observation'
-                    
-                    'dew point temperature - 1 hour average'
-                    
-                    'dew point temperature change - 1 hour'
-                    
-                    'relative humidity'
-                    
-                    'relative humidity - 15 minute observation'
-                    
-                    'relative humidity - 1 hour average'
-                    
-                    'relative humidity change - 1 hour'
-                    
-                    'water vapor mixing ratio'
-                    
-                    'water vapor mixing ratio - 15 minute observation'
-                    
-                    'water vapor mixing ratio change - 1 hour'
-                    
-                    'specific humidity'
-                    
-                    'specific humidity - 15 minute observation'
-                    
-                    'specific humidity - 1 hour average'
-                    
-                    'specific humidity change - 1 hour'
-                    
-                    'dew point depression'
-                    
-                    'dew point depression - 15 minute observation'
-                    
-                    'dew point depression - 1 hour average'
-                    
-                    'dew point depression change - 1 hour'
-                    
-                    'absolute humidity'
-                    
-                    'absolute humidity - 15 minute observation'
-                    
-                    'absolute humidity - 1 hour average'
-                    
-                    'absolute humidity change - 1 hour'
-                    
+                    'dew_point_temperature'
+
+                    'dew_point_temperature_-_15_minute_observation'
+
+                    'dew_point_temperature_-_1_hour_average'
+
+                    'dew_point_temperature_change_-_1_hour'
+
+                    'relative_humidity'
+
+                    'relative_humidity_-_15_minute_observation'
+
+                    'relative_humidity_-_1_hour_average'
+
+                    'relative_humidity_change_-_1_hour'
+
+                    'water_vapor_mixing_ratio'
+
+                    'water_vapor_mixing_ratio_-_15_minute_observation'
+
+                    'water_vapor_mixing_ratio_change_-_1_hour'
+
+                    'specific_humidity'
+
+                    'specific_humidity_-_15_minute_observation'
+
+                    'specific_humidity_-_1_hour_average'
+
+                    'specific_humidity_change_-_1_hour'
+
+                    'dew_point_depression'
+
+                    'dew_point_depression_-_15_minute_observation'
+
+                    'dew_point_depression_-_1_hour_average'
+
+                    'dew_point_depression_change_-_1_hour'
+
+                    'absolute_humidity'
+
+                    'absolute_humidity_-_15_minute_observation'
+
+                    'absolute_humidity_-_1_hour_average'
+
+                    'absolute_humidity_change_-_1_hour'
+
                     'altimeter'
-                    
-                    'altimeter - 15 minute observation'
-                    
-                    'altimeter change - 1 hour'
-                    
-                    'pressure change - 3 hour'
-                    
-                    'character of pressure change - 3 hour'
-                    
-                    'sea level pressure'
-                    
-                    'station pressure'
-                    
-                    'station pressure - 15 minute observation'
-                    
+
+                    'altimeter_-_15_minute_observation'
+
+                    'altimeter_change_-_1_hour'
+
+                    'pressure_change_-_3_hour'
+
+                    'character_of_pressure_change_-_3_hour'
+
+                    'sea_level_pressure'
+
+                    'station_pressure'
+
+                    'station_pressure_-_15_minute_observation'
+
                     'temperature'
-                    
-                    'temperature - 15 minute observation'
-                    
-                    'temperature - 1 hour average'
-                    
-                    'temperature change - 1 hour'
-                    
-                    'virtual temperature'
-                    
-                    'virtual temperature - 15 minute observation'
-                    
-                    'virtual temperature - 1 hour average'
-                    
-                    'virtual temperature change - 1 hour'
-                    
-                    'wind direction'
-                    
-                    'wind direction - 15 minute average'
-                    
-                    'wind direction - 1 hour average'
-                    
-                    'wind direction - 24 hour average'
-                    
-                    'wind direction mean vector - 15 minute'
-                    
-                    'wind direction standard deviation - 15 minute'
-                    
-                    'mean unit vector wind direction - 15 minute'
-                    
-                    'wind speed'
-                    
-                    'wind speed - 15 minute observation'
-                    
-                    'wind speed - 1 hour average'
-                    
-                    'wind speed - 24 hour average'
-                    
-                    'wind speed standard deviation - 15 minute'
-                    
-                    'u-component of wind'
-                    
-                    'u-component of wind - 1 hour average'
-                    
-                    'u-component of wind - 24 hour average'
-                    
-                    'u-component of wind mean unit vector wind - 15 minute'
-                    
-                    'u-component of wind standard deviation - 15 minute'
-                    
-                    'v-component of wind'
-                    
-                    'v-component of wind - 1 hour average'
-                    
-                    'v-component of wind - 24 hour average'
-                    
-                    'v-component of wind mean unit vector wind - 15 minute'
-                    
-                    'v-component of wind standard deviation - 15 minute'
-                    
+
+                    'temperature_-_15_minute_observation'
+
+                    'temperature_-_1_hour_average'
+
+                    'temperature_change_-_1_hour'
+
+                    'virtual_temperature'
+
+                    'virtual_temperature_-_15_minute_observation'
+
+                    'virtual_temperature_-_1_hour_average'
+
+                    'virtual_temperature_change_-_1_hour'
+
+                    'wind_direction'
+
+                    'wind_direction_-_15_minute_average'
+
+                    'wind_direction_-_1_hour_average'
+
+                    'wind_direction_-_24_hour_average'
+
+                    'wind_direction_mean_vector_-_15_minute'
+
+                    'wind_direction_standard_deviation_-_15_minute'
+
+                    'mean_unit_vector_wind_direction_-_15_minute'
+
+                    'wind_speed'
+
+                    'wind_speed_-_15_minute_observation'
+
+                    'wind_speed_-_1_hour_average'
+
+                    'wind_speed_-_24_hour_average'
+
+                    'wind_speed_standard_deviation_-_15_minute'
+
+                    'u-component_of_wind'
+
+                    'u-component_of_wind_-_1_hour_average'
+
+                    'u-component_of_wind_-_24_hour_average'
+
+                    'u-component_of_wind_mean_unit_vector_wind_-_15_minute'
+
+                    'u-component_of_wind_standard_deviation_-_15_minute'
+
+                    'v-component_of_wind'
+
+                    'v-component_of_wind_-_1_hour_average'
+
+                    'v-component_of_wind_-_24_hour_average'
+
+                    'v-component_of_wind_mean_unit_vector_wind_-_15_minute'
+
+                    'v-component_of_wind_standard_deviation_-_15_minute'
+
                     'visibility'
-                    
-                    'vertical visibility'
-                    
-                    'wmo station number'
-                    
-                    'station elevation'
-                    
+
+                    'vertical_visibility'
+
+                    'wmo_station_number'
+
+                    'station_elevation'
+
                     'latitude'
-                    
+
                     'longitude'
-                    
-                    'data platform type'
-                    
-                    'platform true direction'
-                    
-                    'platform true speed'
-                    
-                    'correction flag'
-                    
-                    'total precipitation'
-                    
-                    'accumulated precipitation - 5 minute'
-                    
-                    'accumulated precipitation - 15 minute'
-                    
-                    'accumulated precipitation - 1 hour'
-                    
-                    'accumulated precipitation - 1 hour ASOS start time'
-                    
-                    'accumulated precipitation - 3 hour'
-                    
-                    'accumulated precipitation - 6 hour'
-                    
-                    'accumulated precipitation - 12 hour'
-                    
-                    'accumulated precipitation - 18 hour'
-                    
-                    'accumulated precipitation - 24 hour'
-                    
-                    'accumulated precipitation - monthly'
-                    
-                    'accumulated precipitation - since local midnight'
-                    
-                    'accumulated precipitation - since utc midnight'
-                    
-                    'accumulated precipitation - yesterday local calendar day'
-                    
-                    'accumulated precipitation - user-defined day'
-                    
-                    'user-defined day start - HHMM'
-                    
-                    'precipitation rate'
-                    
-                    'precipitation intensity'
-                    
-                    'precipitation type'
-                    
-                    'sky cover layer base'
-                    
-                    'height of the lowest cloud layer'
-                    
-                    'low level cloud type'
-                    
-                    'middle level cloud type'
-                    
-                    'high level cloud type'
-                    
-                    'fraction of sky covered by clouds'
-                    
-                    'minimum temperature - 24 hour'
-                    
-                    'maximum temperature - 24 hour'
-                    
-                    'fuel moisture'
-                    
-                    'fuel temperature'
-                    
-                    'soil moisture tension'
-                    
-                    'soil moisture percent'
-                    
-                    'soil moisture percent - 2 inch'
-                    
-                    'soil moisture percent - 4 inch'
-                    
-                    'soil moisture percent - 8 inch'
-                    
-                    'soil moisture percent - 20 inch'
-                    
-                    'soil moisture percent - 40 inch'
-                    
-                    'soil temperature'
-                    
-                    'soil temperature - 2 inch'
-                    
-                    'soil temperature - 4 inch'
-                    
-                    'soil temperature - 8 inch'
-                    
-                    'soil temperature - 20 inch'
-                    
-                    'soil temperature - 40 inch'
-                    
-                    'wind direction at gust'
-                    
-                    'wind gust'
-                    
-                    'maximum wind direction'
-                    
-                    'wind direction at hourly maximum wind speed'
-                    
-                    'maximum wind speed'
-                    
-                    'maximum wind speed - 1 hour'
-                    
-                    'maximum wind speed - 24 hour'
-                    
-                    'direction of primary swell waves'
-                    
-                    'primary swell wave height'
-                    
-                    'primary swell wave period'
-                    
-                    'direction of secondary swell waves'
-                    
-                    'secondary swell wave height'
-                    
-                    'secondary swell wave period'
-                    
-                    'sea surface temperature'
-                    
-                    'tidal departure from predicted level'
-                    
-                    'tide indicator'
-                    
-                    'wave height'
-                    
-                    'wave period'
-                    
-                    'wave steepness'
-                    
-                    'wind wave period'
-                    
-                    'wind wave height'
-                    
-                    'high resolution wave height'
-                    
-                    'equivalent wind speed at 10m'
-                    
-                    'equivalent wind speed at 20m'
-                    
-                    'snow cover'
-                    
-                    'snowfall - 6 hour'
-                    
-                    'snowfall - 24 hour'
-                    
-                    'diffuse solar radiation - instantaneous'
-                    
-                    'diffuse solar radiation - 5 minute average'
-                    
-                    'diffuse solar radiation - 15 minute average'
-                    
-                    'diffuse solar radiation - 1 hour average'
-                    
-                    'diffuse solar radiation - 24 hour average'
-                    
-                    'direct solar radiation - instantaneous'
-                    
-                    'direct solar radiation - 5 minute average'
-                    
-                    'direct solar radiation - 15 minute average'
-                    
-                    'direct solar radiation - 1 hour average'
-                    
-                    'direct solar radiation - 24 hour average'
-                    
-                    'global solar radiation - instantaneous'
-                    
-                    'global solar radiation - 5 minute average'
-                    
-                    'global solar radiation - 15 minute average'
-                    
-                    'global solar radiation - 1 hour average'
-                    
-                    'global solar radiation - 24 hour average'
-                    
-                    'photosynthetically active radiation'
-                    
-                    'solar radiation - unknown type'
-                    
-                    'dew point from tenths of a degree celsius'
-                    
-                    'temperature from tenths of a degree celsius'
-                    
-                    'wet bulb temperature'
-                    
-                    'gpsmet precipitable water vapor'
-                    
-                    'gpsmet total signal delay'
-                    
-                    'gpsmet dry signal delay'
-                    
-                    'gpsmet wet signal delay'
-                    
-                    'gpsmet mean weighted temperature'
-                    
-                    'gpsmet formal error'
-                    
-                    'gpsmet wet delay mapping function'
-                    
-                    'road temperature - sensor 1'
-                    
-                    'road temperature - sensor 2'
-                    
-                    'road temperature - sensor 3'
-                    
-                    'road temperature - sensor 4'
-                    
-                    'road liquid freeze temperature - sensor 1'
-                    
-                    'road liquid freeze temperature - sensor 2'
-                    
-                    'road liquid freeze temperature - sensor 3'
-                    
-                    'road liquid freeze temperature - sensor 4'
-                    
-                    'road liquid chem factor - sensor 1'
-                    
-                    'road liquid chem factor - sensor 2'
-                    
-                    'road liquid chem factor - sensor 3'
-                    
-                    'road liquid chem factor - sensor 4'
-                    
-                    'road liquid chem percent - sensor 1'
-                    
-                    'road liquid chem percent - sensor 2'
-                    
-                    'road liquid chem percent - sensor 3'
-                    
-                    'road liquid chem percent - sensor 4'
-                    
-                    'road liquid ice percent - sensor 1'
-                    
-                    'road liquid ice percent - sensor 2'
-                    
-                    'road liquid ice percent - sensor 3'
-                    
-                    'road liquid ice percent - sensor 4'
-                    
-                    'road liquid depth - sensor 1'
-                    
-                    'road liquid depth - sensor 2'
-                    
-                    'road liquid depth - sensor 3'
-                    
-                    'road liquid depth - sensor 4'
-                    
-                    'road state - sensor 1'
-                    
-                    'road state - sensor 2'
-                    
-                    'road state - sensor 3'
-                    
-                    'road state - sensor 4'
-                    
-                    'road sub-surface temperature - sensor 1'
-                    
-                    'road sub-surface temperature - sensor 2'
-                    
-                    'road sub-surface temperature - sensor 3'
-                    
-                    'road sub-surface temperature - sensor 4'
-                    
-                    'battery voltage'
-                    
-                    'secondary battery voltage'
-                    
-                    'river stage'
-                    
-                    'station specific number 1'
-                    
-                    'station specific number 2'
-                    
-                    'commissioned status'
-                    
-                    'station quality indicator'
-                    
-                    'door open-closed indicator'
-                    
-                    'rim heating on-off indicator'
-                    
-                    'precipitation bucket level'
-                    
-                    'precipitation rim temperature'
-                    
-                    'vibrating wire depth - 1'
-                    
-                    'vibrating wire depth - 2'
-                    
-                    'vibrating wire depth - 3'
-                    
-                    'water elevation relative to mean lower low water'
-                    
-                    'number of observation - 15 minute'
-                    
-                    'average seconds between observations in 15 minute period'
-                    
-                    'number of sky cover observations'
-                    
-                    'automated station type'
-                    
-                    'report type'
-                    
-                    'present weather'
-                    
-                    'sky cover'
-                    
-                    'station location'
-                    
+
+                    'data_platform_type'
+
+                    'platform_true_direction'
+
+                    'platform_true_speed'
+
+                    'correction_flag'
+
+                    'total_precipitation'
+
+                    'accumulated_precipitation_-_5_minute'
+
+                    'accumulated_precipitation_-_15_minute'
+
+                    'accumulated_precipitation_-_1_hour'
+
+                    'accumulated_precipitation_-_1_hour_ASOS_start_time'
+
+                    'accumulated_precipitation_-_3_hour'
+
+                    'accumulated_precipitation_-_6_hour'
+
+                    'accumulated_precipitation_-_12_hour'
+
+                    'accumulated_precipitation_-_18_hour'
+
+                    'accumulated_precipitation_-_24_hour'
+
+                    'accumulated_precipitation_-_monthly'
+
+                    'accumulated_precipitation_-_since_local_midnight'
+
+                    'accumulated_precipitation_-_since_utc_midnight'
+
+                    'accumulated_precipitation_-_yesterday_local_calendar_day'
+
+                    'accumulated_precipitation_-_user-defined_day'
+
+                    'user-defined_day_start_-_HHMM'
+
+                    'precipitation_rate'
+
+                    'precipitation_intensity'
+
+                    'precipitation_type'
+
+                    'sky_cover_layer_base'
+
+                    'height_of_the_lowest_cloud_layer'
+
+                    'low_level_cloud_type'
+
+                    'middle_level_cloud_type'
+
+                    'high_level_cloud_type'
+
+                    'fraction_of_sky_covered_by_clouds'
+
+                    'minimum_temperature_-_24_hour'
+
+                    'maximum_temperature_-_24_hour'
+
+                    'fuel_moisture'
+
+                    'fuel_temperature'
+
+                    'soil_moisture_tension'
+
+                    'soil_moisture_percent'
+
+                    'soil_moisture_percent_-_2_inch'
+
+                    'soil_moisture_percent_-_4_inch'
+
+                    'soil_moisture_percent_-_8_inch'
+
+                    'soil_moisture_percent_-_20_inch'
+
+                    'soil_moisture_percent_-_40_inch'
+
+                    'soil_temperature'
+
+                    'soil_temperature_-_2_inch'
+
+                    'soil_temperature_-_4_inch'
+
+                    'soil_temperature_-_8_inch'
+
+                    'soil_temperature_-_20_inch'
+
+                    'soil_temperature_-_40_inch'
+
+                    'wind_direction_at_gust'
+
+                    'wind_gust'
+
+                    'maximum_wind_direction'
+
+                    'wind_direction_at_hourly_maximum_wind_speed'
+
+                    'maximum_wind_speed'
+
+                    'maximum_wind_speed_-_1_hour'
+
+                    'maximum_wind_speed_-_24_hour'
+
+                    'direction_of_primary_swell_waves'
+
+                    'primary_swell_wave_height'
+
+                    'primary_swell_wave_period'
+
+                    'direction_of_secondary_swell_waves'
+
+                    'secondary_swell_wave_height'
+
+                    'secondary_swell_wave_period'
+
+                    'sea_surface_temperature'
+
+                    'tidal_departure_from_predicted_level'
+
+                    'tide_indicator'
+
+                    'wave_height'
+
+                    'wave_period'
+
+                    'wave_steepness'
+
+                    'wind_wave_period'
+
+                    'wind_wave_height'
+
+                    'high_resolution_wave_height'
+
+                    'equivalent_wind_speed_at_10m'
+
+                    'equivalent_wind_speed_at_20m'
+
+                    'snow_cover'
+
+                    'snowfall_-_6_hour'
+
+                    'snowfall_-_24_hour'
+
+                    'diffuse_solar_radiation_-_instantaneous'
+
+                    'diffuse_solar_radiation_-_5_minute_average'
+
+                    'diffuse_solar_radiation_-_15_minute_average'
+
+                    'diffuse_solar_radiation_-_1_hour_average'
+
+                    'diffuse_solar_radiation_-_24_hour_average'
+
+                    'direct_solar_radiation_-_instantaneous'
+
+                    'direct_solar_radiation_-_5_minute_average'
+
+                    'direct_solar_radiation_-_15_minute_average'
+
+                    'direct_solar_radiation_-_1_hour_average'
+
+                    'direct_solar_radiation_-_24_hour_average'
+
+                    'global_solar_radiation_-_instantaneous'
+
+                    'global_solar_radiation_-_5_minute_average'
+
+                    'global_solar_radiation_-_15_minute_average'
+
+                    'global_solar_radiation_-_1_hour_average'
+
+                    'global_solar_radiation_-_24_hour_average'
+
+                    'photosynthetically_active_radiation'
+
+                    'solar_radiation_-_unknown_type'
+
+                    'dew_point_from_tenths_of_a_degree_celsius'
+
+                    'temperature_from_tenths_of_a_degree_celsius'
+
+                    'wet_bulb_temperature'
+
+                    'gpsmet_precipitable_water_vapor'
+
+                    'gpsmet_total_signal_delay'
+
+                    'gpsmet_dry_signal_delay'
+
+                    'gpsmet_wet_signal_delay'
+
+                    'gpsmet_mean_weighted_temperature'
+
+                    'gpsmet_formal_error'
+
+                    'gpsmet_wet_delay_mapping_function'
+
+                    'road_temperature_-_sensor_1'
+
+                    'road_temperature_-_sensor_2'
+
+                    'road_temperature_-_sensor_3'
+
+                    'road_temperature_-_sensor_4'
+
+                    'road_liquid_freeze_temperature_-_sensor_1'
+
+                    'road_liquid_freeze_temperature_-_sensor_2'
+
+                    'road_liquid_freeze_temperature_-_sensor_3'
+
+                    'road_liquid_freeze_temperature_-_sensor_4'
+
+                    'road_liquid_chem_factor_-_sensor_1'
+
+                    'road_liquid_chem_factor_-_sensor_2'
+
+                    'road_liquid_chem_factor_-_sensor_3'
+
+                    'road_liquid_chem_factor_-_sensor_4'
+
+                    'road_liquid_chem_percent_-_sensor_1'
+
+                    'road_liquid_chem_percent_-_sensor_2'
+
+                    'road_liquid_chem_percent_-_sensor_3'
+
+                    'road_liquid_chem_percent_-_sensor_4'
+
+                    'road_liquid_ice_percent_-_sensor_1'
+
+                    'road_liquid_ice_percent_-_sensor_2'
+
+                    'road_liquid_ice_percent_-_sensor_3'
+
+                    'road_liquid_ice_percent_-_sensor_4'
+
+                    'road_liquid_depth_-_sensor_1'
+
+                    'road_liquid_depth_-_sensor_2'
+
+                    'road_liquid_depth_-_sensor_3'
+
+                    'road_liquid_depth_-_sensor_4'
+
+                    'road_state_-_sensor_1'
+
+                    'road_state_-_sensor_2'
+
+                    'road_state_-_sensor_3'
+
+                    'road_state_-_sensor_4'
+
+                    'road_sub-surface_temperature_-_sensor_1'
+
+                    'road_sub-surface_temperature_-_sensor_2'
+
+                    'road_sub-surface_temperature_-_sensor_3'
+
+                    'road_sub-surface_temperature_-_sensor_4'
+
+                    'battery_voltage'
+
+                    'secondary_battery_voltage'
+
+                    'river_stage'
+
+                    'station_specific_number_1'
+
+                    'station_specific_number_2'
+
+                    'commissioned_status'
+
+                    'station_quality_indicator'
+
+                    'door_open-closed_indicator'
+
+                    'rim_heating_on-off_indicator'
+
+                    'precipitation_bucket_level'
+
+                    'precipitation_rim_temperature'
+
+                    'vibrating_wire_depth_-_1'
+
+                    'vibrating_wire_depth_-_2'
+
+                    'vibrating_wire_depth_-_3'
+
+                    'water_elevation_relative_to_mean_lower_low_water'
+
+                    'number_of_observation_-_15_minute'
+
+                    'average_seconds_between_observations_in_15_minute_period'
+
+                    'number_of_sky_cover_observations'
+
+                    'automated_station_type'
+
+                    'report_type'
+
+                    'present_weather'
+
+                    'sky_cover'
+
+                    'station_location'
+
                     'subprovider'
-                    
-                    'time of 24-hour minimum temperature'
-                    
-                    'time of 24-hour maximum temperature'
-                    
-                    'first observation time in 15 minute period'
-                    
-                    'last observation time in 15 minute period'
-                    
-                    'raw metar message'
+
+                    'time_of_24-hour_minimum_temperature'
+
+                    'time_of_24-hour_maximum_temperature'
+
+                    'first_observation_time_in_15_minute_period'
+
+                    'last_observation_time_in_15_minute_period'
+
+                    'raw_metar_message'
                   
-                  See https://edrewitz.github.io/WxData/GFS0P25%20CLI for available variables."""
+                  See https://edrewitz.github.io/WxData/MADIS%20CLI for available variables."""
                   
                   )
 )
@@ -1291,6 +1292,8 @@ def single_time_series(station_id,
             pass
         
         qc_level = qc_level.replace('_', ' ')
+        start_time = start_time.replace('_', ' ')
+        end_time = end_time.replace('_', ' ')
     
         convert_to = convert_to.lower()
         
@@ -1320,14 +1323,14 @@ def single_time_series(station_id,
     "--start_time",
     "-s",
     type=str,
-    help="Start Time in 'YYYY-mm-dd HH:MM' format"
+    help="Start Time in 'YYYY-mm-dd_HH:MM' format"
 )
 
 @_click.option(
     "--end_time",
     "-e",
     type=str,
-    help="End Time in 'YYYY-mm-dd HH:MM' format"
+    help="End Time in 'YYYY-mm-dd_HH:MM' format"
 )
 
 @_click.option(
@@ -1380,463 +1383,463 @@ def single_time_series(station_id,
                                                         
                     ***Variables***
                     
-                    'dew point temperature'
-                    
-                    'dew point temperature - 15 minute observation'
-                    
-                    'dew point temperature - 1 hour average'
-                    
-                    'dew point temperature change - 1 hour'
-                    
-                    'relative humidity'
-                    
-                    'relative humidity - 15 minute observation'
-                    
-                    'relative humidity - 1 hour average'
-                    
-                    'relative humidity change - 1 hour'
-                    
-                    'water vapor mixing ratio'
-                    
-                    'water vapor mixing ratio - 15 minute observation'
-                    
-                    'water vapor mixing ratio change - 1 hour'
-                    
-                    'specific humidity'
-                    
-                    'specific humidity - 15 minute observation'
-                    
-                    'specific humidity - 1 hour average'
-                    
-                    'specific humidity change - 1 hour'
-                    
-                    'dew point depression'
-                    
-                    'dew point depression - 15 minute observation'
-                    
-                    'dew point depression - 1 hour average'
-                    
-                    'dew point depression change - 1 hour'
-                    
-                    'absolute humidity'
-                    
-                    'absolute humidity - 15 minute observation'
-                    
-                    'absolute humidity - 1 hour average'
-                    
-                    'absolute humidity change - 1 hour'
-                    
+                    'dew_point_temperature'
+
+                    'dew_point_temperature_-_15_minute_observation'
+
+                    'dew_point_temperature_-_1_hour_average'
+
+                    'dew_point_temperature_change_-_1_hour'
+
+                    'relative_humidity'
+
+                    'relative_humidity_-_15_minute_observation'
+
+                    'relative_humidity_-_1_hour_average'
+
+                    'relative_humidity_change_-_1_hour'
+
+                    'water_vapor_mixing_ratio'
+
+                    'water_vapor_mixing_ratio_-_15_minute_observation'
+
+                    'water_vapor_mixing_ratio_change_-_1_hour'
+
+                    'specific_humidity'
+
+                    'specific_humidity_-_15_minute_observation'
+
+                    'specific_humidity_-_1_hour_average'
+
+                    'specific_humidity_change_-_1_hour'
+
+                    'dew_point_depression'
+
+                    'dew_point_depression_-_15_minute_observation'
+
+                    'dew_point_depression_-_1_hour_average'
+
+                    'dew_point_depression_change_-_1_hour'
+
+                    'absolute_humidity'
+
+                    'absolute_humidity_-_15_minute_observation'
+
+                    'absolute_humidity_-_1_hour_average'
+
+                    'absolute_humidity_change_-_1_hour'
+
                     'altimeter'
-                    
-                    'altimeter - 15 minute observation'
-                    
-                    'altimeter change - 1 hour'
-                    
-                    'pressure change - 3 hour'
-                    
-                    'character of pressure change - 3 hour'
-                    
-                    'sea level pressure'
-                    
-                    'station pressure'
-                    
-                    'station pressure - 15 minute observation'
-                    
+
+                    'altimeter_-_15_minute_observation'
+
+                    'altimeter_change_-_1_hour'
+
+                    'pressure_change_-_3_hour'
+
+                    'character_of_pressure_change_-_3_hour'
+
+                    'sea_level_pressure'
+
+                    'station_pressure'
+
+                    'station_pressure_-_15_minute_observation'
+
                     'temperature'
-                    
-                    'temperature - 15 minute observation'
-                    
-                    'temperature - 1 hour average'
-                    
-                    'temperature change - 1 hour'
-                    
-                    'virtual temperature'
-                    
-                    'virtual temperature - 15 minute observation'
-                    
-                    'virtual temperature - 1 hour average'
-                    
-                    'virtual temperature change - 1 hour'
-                    
-                    'wind direction'
-                    
-                    'wind direction - 15 minute average'
-                    
-                    'wind direction - 1 hour average'
-                    
-                    'wind direction - 24 hour average'
-                    
-                    'wind direction mean vector - 15 minute'
-                    
-                    'wind direction standard deviation - 15 minute'
-                    
-                    'mean unit vector wind direction - 15 minute'
-                    
-                    'wind speed'
-                    
-                    'wind speed - 15 minute observation'
-                    
-                    'wind speed - 1 hour average'
-                    
-                    'wind speed - 24 hour average'
-                    
-                    'wind speed standard deviation - 15 minute'
-                    
-                    'u-component of wind'
-                    
-                    'u-component of wind - 1 hour average'
-                    
-                    'u-component of wind - 24 hour average'
-                    
-                    'u-component of wind mean unit vector wind - 15 minute'
-                    
-                    'u-component of wind standard deviation - 15 minute'
-                    
-                    'v-component of wind'
-                    
-                    'v-component of wind - 1 hour average'
-                    
-                    'v-component of wind - 24 hour average'
-                    
-                    'v-component of wind mean unit vector wind - 15 minute'
-                    
-                    'v-component of wind standard deviation - 15 minute'
-                    
+
+                    'temperature_-_15_minute_observation'
+
+                    'temperature_-_1_hour_average'
+
+                    'temperature_change_-_1_hour'
+
+                    'virtual_temperature'
+
+                    'virtual_temperature_-_15_minute_observation'
+
+                    'virtual_temperature_-_1_hour_average'
+
+                    'virtual_temperature_change_-_1_hour'
+
+                    'wind_direction'
+
+                    'wind_direction_-_15_minute_average'
+
+                    'wind_direction_-_1_hour_average'
+
+                    'wind_direction_-_24_hour_average'
+
+                    'wind_direction_mean_vector_-_15_minute'
+
+                    'wind_direction_standard_deviation_-_15_minute'
+
+                    'mean_unit_vector_wind_direction_-_15_minute'
+
+                    'wind_speed'
+
+                    'wind_speed_-_15_minute_observation'
+
+                    'wind_speed_-_1_hour_average'
+
+                    'wind_speed_-_24_hour_average'
+
+                    'wind_speed_standard_deviation_-_15_minute'
+
+                    'u-component_of_wind'
+
+                    'u-component_of_wind_-_1_hour_average'
+
+                    'u-component_of_wind_-_24_hour_average'
+
+                    'u-component_of_wind_mean_unit_vector_wind_-_15_minute'
+
+                    'u-component_of_wind_standard_deviation_-_15_minute'
+
+                    'v-component_of_wind'
+
+                    'v-component_of_wind_-_1_hour_average'
+
+                    'v-component_of_wind_-_24_hour_average'
+
+                    'v-component_of_wind_mean_unit_vector_wind_-_15_minute'
+
+                    'v-component_of_wind_standard_deviation_-_15_minute'
+
                     'visibility'
-                    
-                    'vertical visibility'
-                    
-                    'wmo station number'
-                    
-                    'station elevation'
-                    
+
+                    'vertical_visibility'
+
+                    'wmo_station_number'
+
+                    'station_elevation'
+
                     'latitude'
-                    
+
                     'longitude'
-                    
-                    'data platform type'
-                    
-                    'platform true direction'
-                    
-                    'platform true speed'
-                    
-                    'correction flag'
-                    
-                    'total precipitation'
-                    
-                    'accumulated precipitation - 5 minute'
-                    
-                    'accumulated precipitation - 15 minute'
-                    
-                    'accumulated precipitation - 1 hour'
-                    
-                    'accumulated precipitation - 1 hour ASOS start time'
-                    
-                    'accumulated precipitation - 3 hour'
-                    
-                    'accumulated precipitation - 6 hour'
-                    
-                    'accumulated precipitation - 12 hour'
-                    
-                    'accumulated precipitation - 18 hour'
-                    
-                    'accumulated precipitation - 24 hour'
-                    
-                    'accumulated precipitation - monthly'
-                    
-                    'accumulated precipitation - since local midnight'
-                    
-                    'accumulated precipitation - since utc midnight'
-                    
-                    'accumulated precipitation - yesterday local calendar day'
-                    
-                    'accumulated precipitation - user-defined day'
-                    
-                    'user-defined day start - HHMM'
-                    
-                    'precipitation rate'
-                    
-                    'precipitation intensity'
-                    
-                    'precipitation type'
-                    
-                    'sky cover layer base'
-                    
-                    'height of the lowest cloud layer'
-                    
-                    'low level cloud type'
-                    
-                    'middle level cloud type'
-                    
-                    'high level cloud type'
-                    
-                    'fraction of sky covered by clouds'
-                    
-                    'minimum temperature - 24 hour'
-                    
-                    'maximum temperature - 24 hour'
-                    
-                    'fuel moisture'
-                    
-                    'fuel temperature'
-                    
-                    'soil moisture tension'
-                    
-                    'soil moisture percent'
-                    
-                    'soil moisture percent - 2 inch'
-                    
-                    'soil moisture percent - 4 inch'
-                    
-                    'soil moisture percent - 8 inch'
-                    
-                    'soil moisture percent - 20 inch'
-                    
-                    'soil moisture percent - 40 inch'
-                    
-                    'soil temperature'
-                    
-                    'soil temperature - 2 inch'
-                    
-                    'soil temperature - 4 inch'
-                    
-                    'soil temperature - 8 inch'
-                    
-                    'soil temperature - 20 inch'
-                    
-                    'soil temperature - 40 inch'
-                    
-                    'wind direction at gust'
-                    
-                    'wind gust'
-                    
-                    'maximum wind direction'
-                    
-                    'wind direction at hourly maximum wind speed'
-                    
-                    'maximum wind speed'
-                    
-                    'maximum wind speed - 1 hour'
-                    
-                    'maximum wind speed - 24 hour'
-                    
-                    'direction of primary swell waves'
-                    
-                    'primary swell wave height'
-                    
-                    'primary swell wave period'
-                    
-                    'direction of secondary swell waves'
-                    
-                    'secondary swell wave height'
-                    
-                    'secondary swell wave period'
-                    
-                    'sea surface temperature'
-                    
-                    'tidal departure from predicted level'
-                    
-                    'tide indicator'
-                    
-                    'wave height'
-                    
-                    'wave period'
-                    
-                    'wave steepness'
-                    
-                    'wind wave period'
-                    
-                    'wind wave height'
-                    
-                    'high resolution wave height'
-                    
-                    'equivalent wind speed at 10m'
-                    
-                    'equivalent wind speed at 20m'
-                    
-                    'snow cover'
-                    
-                    'snowfall - 6 hour'
-                    
-                    'snowfall - 24 hour'
-                    
-                    'diffuse solar radiation - instantaneous'
-                    
-                    'diffuse solar radiation - 5 minute average'
-                    
-                    'diffuse solar radiation - 15 minute average'
-                    
-                    'diffuse solar radiation - 1 hour average'
-                    
-                    'diffuse solar radiation - 24 hour average'
-                    
-                    'direct solar radiation - instantaneous'
-                    
-                    'direct solar radiation - 5 minute average'
-                    
-                    'direct solar radiation - 15 minute average'
-                    
-                    'direct solar radiation - 1 hour average'
-                    
-                    'direct solar radiation - 24 hour average'
-                    
-                    'global solar radiation - instantaneous'
-                    
-                    'global solar radiation - 5 minute average'
-                    
-                    'global solar radiation - 15 minute average'
-                    
-                    'global solar radiation - 1 hour average'
-                    
-                    'global solar radiation - 24 hour average'
-                    
-                    'photosynthetically active radiation'
-                    
-                    'solar radiation - unknown type'
-                    
-                    'dew point from tenths of a degree celsius'
-                    
-                    'temperature from tenths of a degree celsius'
-                    
-                    'wet bulb temperature'
-                    
-                    'gpsmet precipitable water vapor'
-                    
-                    'gpsmet total signal delay'
-                    
-                    'gpsmet dry signal delay'
-                    
-                    'gpsmet wet signal delay'
-                    
-                    'gpsmet mean weighted temperature'
-                    
-                    'gpsmet formal error'
-                    
-                    'gpsmet wet delay mapping function'
-                    
-                    'road temperature - sensor 1'
-                    
-                    'road temperature - sensor 2'
-                    
-                    'road temperature - sensor 3'
-                    
-                    'road temperature - sensor 4'
-                    
-                    'road liquid freeze temperature - sensor 1'
-                    
-                    'road liquid freeze temperature - sensor 2'
-                    
-                    'road liquid freeze temperature - sensor 3'
-                    
-                    'road liquid freeze temperature - sensor 4'
-                    
-                    'road liquid chem factor - sensor 1'
-                    
-                    'road liquid chem factor - sensor 2'
-                    
-                    'road liquid chem factor - sensor 3'
-                    
-                    'road liquid chem factor - sensor 4'
-                    
-                    'road liquid chem percent - sensor 1'
-                    
-                    'road liquid chem percent - sensor 2'
-                    
-                    'road liquid chem percent - sensor 3'
-                    
-                    'road liquid chem percent - sensor 4'
-                    
-                    'road liquid ice percent - sensor 1'
-                    
-                    'road liquid ice percent - sensor 2'
-                    
-                    'road liquid ice percent - sensor 3'
-                    
-                    'road liquid ice percent - sensor 4'
-                    
-                    'road liquid depth - sensor 1'
-                    
-                    'road liquid depth - sensor 2'
-                    
-                    'road liquid depth - sensor 3'
-                    
-                    'road liquid depth - sensor 4'
-                    
-                    'road state - sensor 1'
-                    
-                    'road state - sensor 2'
-                    
-                    'road state - sensor 3'
-                    
-                    'road state - sensor 4'
-                    
-                    'road sub-surface temperature - sensor 1'
-                    
-                    'road sub-surface temperature - sensor 2'
-                    
-                    'road sub-surface temperature - sensor 3'
-                    
-                    'road sub-surface temperature - sensor 4'
-                    
-                    'battery voltage'
-                    
-                    'secondary battery voltage'
-                    
-                    'river stage'
-                    
-                    'station specific number 1'
-                    
-                    'station specific number 2'
-                    
-                    'commissioned status'
-                    
-                    'station quality indicator'
-                    
-                    'door open-closed indicator'
-                    
-                    'rim heating on-off indicator'
-                    
-                    'precipitation bucket level'
-                    
-                    'precipitation rim temperature'
-                    
-                    'vibrating wire depth - 1'
-                    
-                    'vibrating wire depth - 2'
-                    
-                    'vibrating wire depth - 3'
-                    
-                    'water elevation relative to mean lower low water'
-                    
-                    'number of observation - 15 minute'
-                    
-                    'average seconds between observations in 15 minute period'
-                    
-                    'number of sky cover observations'
-                    
-                    'automated station type'
-                    
-                    'report type'
-                    
-                    'present weather'
-                    
-                    'sky cover'
-                    
-                    'station location'
-                    
+
+                    'data_platform_type'
+
+                    'platform_true_direction'
+
+                    'platform_true_speed'
+
+                    'correction_flag'
+
+                    'total_precipitation'
+
+                    'accumulated_precipitation_-_5_minute'
+
+                    'accumulated_precipitation_-_15_minute'
+
+                    'accumulated_precipitation_-_1_hour'
+
+                    'accumulated_precipitation_-_1_hour_ASOS_start_time'
+
+                    'accumulated_precipitation_-_3_hour'
+
+                    'accumulated_precipitation_-_6_hour'
+
+                    'accumulated_precipitation_-_12_hour'
+
+                    'accumulated_precipitation_-_18_hour'
+
+                    'accumulated_precipitation_-_24_hour'
+
+                    'accumulated_precipitation_-_monthly'
+
+                    'accumulated_precipitation_-_since_local_midnight'
+
+                    'accumulated_precipitation_-_since_utc_midnight'
+
+                    'accumulated_precipitation_-_yesterday_local_calendar_day'
+
+                    'accumulated_precipitation_-_user-defined_day'
+
+                    'user-defined_day_start_-_HHMM'
+
+                    'precipitation_rate'
+
+                    'precipitation_intensity'
+
+                    'precipitation_type'
+
+                    'sky_cover_layer_base'
+
+                    'height_of_the_lowest_cloud_layer'
+
+                    'low_level_cloud_type'
+
+                    'middle_level_cloud_type'
+
+                    'high_level_cloud_type'
+
+                    'fraction_of_sky_covered_by_clouds'
+
+                    'minimum_temperature_-_24_hour'
+
+                    'maximum_temperature_-_24_hour'
+
+                    'fuel_moisture'
+
+                    'fuel_temperature'
+
+                    'soil_moisture_tension'
+
+                    'soil_moisture_percent'
+
+                    'soil_moisture_percent_-_2_inch'
+
+                    'soil_moisture_percent_-_4_inch'
+
+                    'soil_moisture_percent_-_8_inch'
+
+                    'soil_moisture_percent_-_20_inch'
+
+                    'soil_moisture_percent_-_40_inch'
+
+                    'soil_temperature'
+
+                    'soil_temperature_-_2_inch'
+
+                    'soil_temperature_-_4_inch'
+
+                    'soil_temperature_-_8_inch'
+
+                    'soil_temperature_-_20_inch'
+
+                    'soil_temperature_-_40_inch'
+
+                    'wind_direction_at_gust'
+
+                    'wind_gust'
+
+                    'maximum_wind_direction'
+
+                    'wind_direction_at_hourly_maximum_wind_speed'
+
+                    'maximum_wind_speed'
+
+                    'maximum_wind_speed_-_1_hour'
+
+                    'maximum_wind_speed_-_24_hour'
+
+                    'direction_of_primary_swell_waves'
+
+                    'primary_swell_wave_height'
+
+                    'primary_swell_wave_period'
+
+                    'direction_of_secondary_swell_waves'
+
+                    'secondary_swell_wave_height'
+
+                    'secondary_swell_wave_period'
+
+                    'sea_surface_temperature'
+
+                    'tidal_departure_from_predicted_level'
+
+                    'tide_indicator'
+
+                    'wave_height'
+
+                    'wave_period'
+
+                    'wave_steepness'
+
+                    'wind_wave_period'
+
+                    'wind_wave_height'
+
+                    'high_resolution_wave_height'
+
+                    'equivalent_wind_speed_at_10m'
+
+                    'equivalent_wind_speed_at_20m'
+
+                    'snow_cover'
+
+                    'snowfall_-_6_hour'
+
+                    'snowfall_-_24_hour'
+
+                    'diffuse_solar_radiation_-_instantaneous'
+
+                    'diffuse_solar_radiation_-_5_minute_average'
+
+                    'diffuse_solar_radiation_-_15_minute_average'
+
+                    'diffuse_solar_radiation_-_1_hour_average'
+
+                    'diffuse_solar_radiation_-_24_hour_average'
+
+                    'direct_solar_radiation_-_instantaneous'
+
+                    'direct_solar_radiation_-_5_minute_average'
+
+                    'direct_solar_radiation_-_15_minute_average'
+
+                    'direct_solar_radiation_-_1_hour_average'
+
+                    'direct_solar_radiation_-_24_hour_average'
+
+                    'global_solar_radiation_-_instantaneous'
+
+                    'global_solar_radiation_-_5_minute_average'
+
+                    'global_solar_radiation_-_15_minute_average'
+
+                    'global_solar_radiation_-_1_hour_average'
+
+                    'global_solar_radiation_-_24_hour_average'
+
+                    'photosynthetically_active_radiation'
+
+                    'solar_radiation_-_unknown_type'
+
+                    'dew_point_from_tenths_of_a_degree_celsius'
+
+                    'temperature_from_tenths_of_a_degree_celsius'
+
+                    'wet_bulb_temperature'
+
+                    'gpsmet_precipitable_water_vapor'
+
+                    'gpsmet_total_signal_delay'
+
+                    'gpsmet_dry_signal_delay'
+
+                    'gpsmet_wet_signal_delay'
+
+                    'gpsmet_mean_weighted_temperature'
+
+                    'gpsmet_formal_error'
+
+                    'gpsmet_wet_delay_mapping_function'
+
+                    'road_temperature_-_sensor_1'
+
+                    'road_temperature_-_sensor_2'
+
+                    'road_temperature_-_sensor_3'
+
+                    'road_temperature_-_sensor_4'
+
+                    'road_liquid_freeze_temperature_-_sensor_1'
+
+                    'road_liquid_freeze_temperature_-_sensor_2'
+
+                    'road_liquid_freeze_temperature_-_sensor_3'
+
+                    'road_liquid_freeze_temperature_-_sensor_4'
+
+                    'road_liquid_chem_factor_-_sensor_1'
+
+                    'road_liquid_chem_factor_-_sensor_2'
+
+                    'road_liquid_chem_factor_-_sensor_3'
+
+                    'road_liquid_chem_factor_-_sensor_4'
+
+                    'road_liquid_chem_percent_-_sensor_1'
+
+                    'road_liquid_chem_percent_-_sensor_2'
+
+                    'road_liquid_chem_percent_-_sensor_3'
+
+                    'road_liquid_chem_percent_-_sensor_4'
+
+                    'road_liquid_ice_percent_-_sensor_1'
+
+                    'road_liquid_ice_percent_-_sensor_2'
+
+                    'road_liquid_ice_percent_-_sensor_3'
+
+                    'road_liquid_ice_percent_-_sensor_4'
+
+                    'road_liquid_depth_-_sensor_1'
+
+                    'road_liquid_depth_-_sensor_2'
+
+                    'road_liquid_depth_-_sensor_3'
+
+                    'road_liquid_depth_-_sensor_4'
+
+                    'road_state_-_sensor_1'
+
+                    'road_state_-_sensor_2'
+
+                    'road_state_-_sensor_3'
+
+                    'road_state_-_sensor_4'
+
+                    'road_sub-surface_temperature_-_sensor_1'
+
+                    'road_sub-surface_temperature_-_sensor_2'
+
+                    'road_sub-surface_temperature_-_sensor_3'
+
+                    'road_sub-surface_temperature_-_sensor_4'
+
+                    'battery_voltage'
+
+                    'secondary_battery_voltage'
+
+                    'river_stage'
+
+                    'station_specific_number_1'
+
+                    'station_specific_number_2'
+
+                    'commissioned_status'
+
+                    'station_quality_indicator'
+
+                    'door_open-closed_indicator'
+
+                    'rim_heating_on-off_indicator'
+
+                    'precipitation_bucket_level'
+
+                    'precipitation_rim_temperature'
+
+                    'vibrating_wire_depth_-_1'
+
+                    'vibrating_wire_depth_-_2'
+
+                    'vibrating_wire_depth_-_3'
+
+                    'water_elevation_relative_to_mean_lower_low_water'
+
+                    'number_of_observation_-_15_minute'
+
+                    'average_seconds_between_observations_in_15_minute_period'
+
+                    'number_of_sky_cover_observations'
+
+                    'automated_station_type'
+
+                    'report_type'
+
+                    'present_weather'
+
+                    'sky_cover'
+
+                    'station_location'
+
                     'subprovider'
-                    
-                    'time of 24-hour minimum temperature'
-                    
-                    'time of 24-hour maximum temperature'
-                    
-                    'first observation time in 15 minute period'
-                    
-                    'last observation time in 15 minute period'
-                    
-                    'raw metar message'
+
+                    'time_of_24-hour_minimum_temperature'
+
+                    'time_of_24-hour_maximum_temperature'
+
+                    'first_observation_time_in_15_minute_period'
+
+                    'last_observation_time_in_15_minute_period'
+
+                    'raw_metar_message'
                   
-                  See https://edrewitz.github.io/WxData/GFS0P25%20CLI for available variables."""
+                  See https://edrewitz.github.io/WxData/MADIS%20CLI for available variables."""
                   
                   )
 )
@@ -2011,6 +2014,8 @@ def multi_time_series(start_time,
             pass
         
         qc_level = qc_level.replace('_', ' ')
+        start_time = start_time.replace('_', ' ')
+        end_time = end_time.replace('_', ' ')
     
         convert_to = convert_to.lower()
         

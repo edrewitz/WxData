@@ -14,10 +14,7 @@ _warnings.filterwarnings('ignore')
 from wxdata.utils.warnings import eccodes_warning as _eccodes_warning
 from wxdata.utils.exceptions import eccodes_error_message as _eccodes_error_message
 from wxdata.utils.file_funcs import file_paths_for_xarray as _file_paths_for_xarray
-from wxdata.utils.coords import(
-    shift_longitude as _shift_longitude,
-    convert_lon as _convert_lon
-)
+from wxdata.utils.coords import shift_longitude as _shift_longitude
 
 _eccodes_warning()
 _sys.tracebacklimit = 0
@@ -74,9 +71,6 @@ def aigefs_members_post_processing(paths,
     _eccodes_error_message()
     paths = _file_paths_for_xarray(paths)
     
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                    eastern_bound) 
-    
     for path in paths:
         try:
             ds_list_1 = []
@@ -89,9 +83,11 @@ def aigefs_members_post_processing(paths,
                                         engine='cfgrib', 
                                         compat='override', 
                                         decode_timedelta=False, 
-                                        backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                    latitude=slice(northern_bound, southern_bound, 1))
+                                        backend_kwargs={"indexpath": ""})
                 ds1 = _shift_longitude(ds1)
+                ds1 = ds1.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                              latitude=slice(northern_bound, southern_bound, 1))
+                
                 ds_list_1.append(ds1)
         except Exception as e:
             pass
@@ -108,9 +104,11 @@ def aigefs_members_post_processing(paths,
                                         compat='override', 
                                         decode_timedelta=False, 
                                         filter_by_keys={'paramId':167},
-                                        backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                    latitude=slice(northern_bound, southern_bound, 1))
+                                        backend_kwargs={"indexpath": ""})
                 ds2 = _shift_longitude(ds2)
+                ds2 = ds2.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                              latitude=slice(northern_bound, southern_bound, 1))
+                
                 ds_list_2.append(ds2)
         except Exception as e:
             pass
@@ -249,8 +247,6 @@ def aigefs_single_post_processing(path,
     '2m_temperature'
     """
     _eccodes_error_message()
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                    eastern_bound) 
     
     path = _file_paths_for_xarray(path)
     
@@ -262,9 +258,11 @@ def aigefs_single_post_processing(path,
                                 engine='cfgrib', 
                                 compat='override', 
                                 decode_timedelta=False, 
-                                backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                            latitude=slice(northern_bound, southern_bound, 1))
+                                backend_kwargs={"indexpath": ""})
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(northern_bound, southern_bound, 1))
         
         try:
             ds['10m_u_wind_component'] = ds['u10']
@@ -344,9 +342,11 @@ def aigefs_single_post_processing(path,
                                 compat='override', 
                                 decode_timedelta=False, 
                                 filter_by_keys={'paramId':167},
-                                backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                            latitude=slice(northern_bound, southern_bound, 1))
+                                backend_kwargs={"indexpath": ""})
         ds1 = _shift_longitude(ds1)
+        
+        ds1 = ds1.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                       latitude=slice(northern_bound, southern_bound, 1))
         
         try:
             ds['2m_temperature'] = ds1['t2m']

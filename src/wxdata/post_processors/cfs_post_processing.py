@@ -14,10 +14,7 @@ _warnings.filterwarnings('ignore')
 
 from wxdata.utils.warnings import eccodes_warning as _eccodes_warning
 from wxdata.utils.exceptions import eccodes_error_message as _eccodes_error_message
-from wxdata.utils.coords import(
-    shift_longitude as _shift_longitude,
-    convert_lon as _convert_lon
-)
+from wxdata.utils.coords import shift_longitude as _shift_longitude
 
 _eccodes_warning()
 _sys.tracebacklimit = 0
@@ -228,9 +225,6 @@ def cfs_post_processing(path,
     An xarray.array of the latest CFS forecast data for a user-specified variable, level/layer and level_type.
     """
 
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                eastern_bound) 
-
     try:
         ds = _xr.open_mfdataset(f"{path}/*grb2",
                                 concat_dim='step', 
@@ -239,10 +233,12 @@ def cfs_post_processing(path,
                                 engine='cfgrib', 
                                 compat='override', 
                                 decode_timedelta=False,
-                                backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                latitude=slice(northern_bound, southern_bound, 1))
+                                backend_kwargs={"indexpath": ""})
             
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(northern_bound, southern_bound, 1))
     except Exception as e:
         pass
     

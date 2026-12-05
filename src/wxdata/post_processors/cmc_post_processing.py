@@ -21,10 +21,7 @@ _warnings.filterwarnings('ignore')
 
 from wxdata.utils.warnings import eccodes_warning as _eccodes_warning
 from wxdata.utils.exceptions import eccodes_error_message as _eccodes_error_message
-from wxdata.utils.coords import(
-    shift_longitude as _shift_longitude,
-    convert_lon as _convert_lon
-)
+from wxdata.utils.coords import shift_longitude as _shift_longitude
 
 _eccodes_warning()
 _sys.tracebacklimit = 0
@@ -83,10 +80,6 @@ def gdps_post_processing(path,
     An xarray.array of the latest GDPS forecast data for a user-specified variable, level/layer and level_type.
     """
 
-
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                eastern_bound) 
-
     try:
         ds = _xr.open_mfdataset(f"{path}/*grib2",
                                 concat_dim='step', 
@@ -95,10 +88,12 @@ def gdps_post_processing(path,
                                 engine='cfgrib', 
                                 compat='override', 
                                 decode_timedelta=False,
-                                backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                latitude=slice(southern_bound, northern_bound, 1))
+                                backend_kwargs={"indexpath": ""})
         
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(southern_bound, northern_bound, 1))
     except Exception as e:
         pass
     
@@ -282,8 +277,6 @@ def cansips_forecast_post_processing(path,
     
     An xarray.array of the latest CanSIPS data. 
     """
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                eastern_bound) 
 
     try:
         ds = _xr.open_mfdataset(f"{path}/*grib2",
@@ -293,10 +286,12 @@ def cansips_forecast_post_processing(path,
                                 engine='cfgrib', 
                                 compat='override', 
                                 decode_timedelta=False,
-                                backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                latitude=slice(southern_bound, northern_bound, 1))
+                                backend_kwargs={"indexpath": ""})
         
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(southern_bound, northern_bound, 1))
     except Exception as e:
         pass
     
@@ -369,8 +364,6 @@ def cansips_hindcast_post_processing(path,
     
     An xarray.array of a 30-year mean CanSIPS Hindcast.  
     """
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                eastern_bound) 
 
     ds_list = []
     for folder in _os.listdir(path):
@@ -382,10 +375,12 @@ def cansips_hindcast_post_processing(path,
                                     engine='cfgrib', 
                                     compat='override', 
                                     decode_timedelta=False,
-                                    backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                    latitude=slice(southern_bound, northern_bound, 1))
+                                    backend_kwargs={"indexpath": ""})
             
             ds = _shift_longitude(ds)
+            
+            ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                         latitude=slice(southern_bound, northern_bound, 1))
         except Exception as e:
             pass
         
@@ -477,9 +472,6 @@ def geps_post_processing(path,
 
     cat = _ensemble_cat(cat)
 
-    western_bound, eastern_bound = _convert_lon(western_bound, 
-                                                eastern_bound) 
-
     try:
         ds = _xr.open_mfdataset(f"{path}/*grib2",
                                 concat_dim='step', 
@@ -489,10 +481,12 @@ def geps_post_processing(path,
                                 compat='override', 
                                 decode_timedelta=False,
                                 filter_by_keys={'dataType': cat},
-                                backend_kwargs={"indexpath": ""}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                latitude=slice(southern_bound, northern_bound, 1))
+                                backend_kwargs={"indexpath": ""})
         
         ds = _shift_longitude(ds)
+        
+        ds = ds.sel(longitude=slice(western_bound, eastern_bound, 1), 
+                    latitude=slice(southern_bound, northern_bound, 1))
     except Exception as e:
         pass
     

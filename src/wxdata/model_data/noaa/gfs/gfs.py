@@ -499,7 +499,7 @@ def _gfs_0p25_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin) 
                 
-            elif i >= 10 and i < (99 + step):
+            elif i >= 10 and i < 100:
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2.0p25.f0{i}",
                                             f"{url}gfs.t{run}z.pgrb2.0p25.f0{i}.idx",
                                             variables,
@@ -512,7 +512,7 @@ def _gfs_0p25_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin)   
                 
-            elif i >= 102 and i < (240 + step):
+            elif i >= 100 and i < (240 + step):
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2.0p25.f{i}",
                                             f"{url}gfs.t{run}z.pgrb2.0p25.f{i}.idx",
                                             variables,
@@ -963,7 +963,7 @@ def _gfs_0p25_secondary_parameters_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin) 
                 
-            elif i >= 10 and i < (99 + step):
+            elif i >= 10 and i < 100:
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2b.0p25.f0{i}",
                                             f"{url}gfs.t{run}z.pgrb2b.0p25.f0{i}.idx",
                                             variables,
@@ -976,7 +976,7 @@ def _gfs_0p25_secondary_parameters_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin)   
                 
-            elif i >= 102 and i < (240 + step):
+            elif i >= 100 and i < (240 + step):
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2b.0p25.f{i}",
                                             f"{url}gfs.t{run}z.pgrb2b.0p25.f{i}.idx",
                                             variables,
@@ -1597,7 +1597,7 @@ def _gfs_0p50_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin) 
                 
-            elif i >= 10 and i < (99 + step):
+            elif i >= 10 and i < 100:
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2full.0p50.f0{i}",
                                             f"{url}gfs.t{run}z.pgrb2full.0p50.f0{i}.idx",
                                             variables,
@@ -1610,7 +1610,7 @@ def _gfs_0p50_client(final_forecast_hour=384,
                                             notifications=notifications,
                                             clear_recycle_bin=clear_recycle_bin)   
                 
-            elif i >= 102 and i < (240 + step):
+            elif i >= 100 and i < (240 + step):
                 _client.byte_range_request(f"{url}gfs.t{run}z.pgrb2full.0p50.f{i}",
                                             f"{url}gfs.t{run}z.pgrb2full.0p50.f{i}.idx",
                                             variables,

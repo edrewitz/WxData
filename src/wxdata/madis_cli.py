@@ -77,9 +77,9 @@ def madis():
         
     ***Universal Commands***
     
-    -s = Start Time. Start Time in 'YYYY-mm-dd HH:MM' format
+    -s = Start Time. Start Time in 'YYYY-mm-dd_HH:MM' format
     
-    -e = End Time. End Time in 'YYYY-mm-dd HH:MM' format
+    -e = End Time. End Time in 'YYYY-mm-dd_HH:MM' format
     
     -i = Interval. Default=5. 
             
@@ -1292,6 +1292,8 @@ def single_time_series(station_id,
             pass
         
         qc_level = qc_level.replace('_', ' ')
+        start_time = start_time.replace('_', ' ')
+        end_time = end_time.replace('_', ' ')
     
         convert_to = convert_to.lower()
         
@@ -1321,14 +1323,14 @@ def single_time_series(station_id,
     "--start_time",
     "-s",
     type=str,
-    help="Start Time in 'YYYY-mm-dd HH:MM' format"
+    help="Start Time in 'YYYY-mm-dd_HH:MM' format"
 )
 
 @_click.option(
     "--end_time",
     "-e",
     type=str,
-    help="End Time in 'YYYY-mm-dd HH:MM' format"
+    help="End Time in 'YYYY-mm-dd_HH:MM' format"
 )
 
 @_click.option(
@@ -2012,6 +2014,8 @@ def multi_time_series(start_time,
             pass
         
         qc_level = qc_level.replace('_', ' ')
+        start_time = start_time.replace('_', ' ')
+        end_time = end_time.replace('_', ' ')
     
         convert_to = convert_to.lower()
         

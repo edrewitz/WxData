@@ -498,7 +498,7 @@ def _gefs_0p50_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin) 
                         
-                    elif i >= 10 and i < (99 + step):
+                    elif i >= 10 and i < 100:
                         _client.byte_range_request(f"{url}ge{aa}.t{run}z.pgrb2a.0p50.f0{i}",
                                                     f"{url}ge{aa}.t{run}z.pgrb2a.0p50.f0{i}.idx",
                                                     variables,
@@ -511,7 +511,7 @@ def _gefs_0p50_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin)   
                         
-                    elif i >= 102 and i < (240 + step):
+                    elif i >= 100 and i < (240 + step):
                         _client.byte_range_request(f"{url}ge{aa}.t{run}z.pgrb2a.0p50.f{i}",
                                                     f"{url}ge{aa}.t{run}z.pgrb2a.0p50.f{i}.idx",
                                                     variables,
@@ -568,7 +568,7 @@ def _gefs_0p50_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin) 
                         
-                    elif i >= 10 and i < (99 + step):
+                    elif i >= 10 and i < 100:
                         _client.byte_range_request(f"{url}ge{a}.t{run}z.pgrb2a.0p50.f0{i}",
                                                     f"{url}ge{a}.t{run}z.pgrb2a.0p50.f0{i}.idx",
                                                     variables,
@@ -581,7 +581,7 @@ def _gefs_0p50_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin)   
                         
-                    elif i >= 102 and i < (240 + step):
+                    elif i >= 100 and i < (240 + step):
                         _client.byte_range_request(f"{url}ge{a}.t{run}z.pgrb2a.0p50.f{i}",
                                                     f"{url}ge{a}.t{run}z.pgrb2a.0p50.f{i}.idx",
                                                     variables,
@@ -1208,7 +1208,7 @@ def _gefs_0p50_secondary_parameters_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin) 
                         
-                    elif i >= 10 and i < (99 + step):
+                    elif i >= 10 and i < 100:
                         _client.byte_range_request(f"{url}ge{aa}.t{run}z.pgrb2b.0p50.f0{i}",
                                                     f"{url}ge{aa}.t{run}z.pgrb2b.0p50.f0{i}.idx",
                                                     variables,
@@ -1221,7 +1221,7 @@ def _gefs_0p50_secondary_parameters_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin)   
                         
-                    elif i >= 102 and i < (240 + step):
+                    elif i >= 100 and i < (240 + step):
                         _client.byte_range_request(f"{url}ge{aa}.t{run}z.pgrb2b.0p50.f{i}",
                                                     f"{url}ge{aa}.t{run}z.pgrb2b.0p50.f{i}.idx",
                                                     variables,
@@ -1278,7 +1278,7 @@ def _gefs_0p50_secondary_parameters_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin) 
                         
-                    elif i >= 10 and i < (99 + step):
+                    elif i >= 10 and i < 100:
                         _client.byte_range_request(f"{url}ge{a}.t{run}z.pgrb2b.0p50.f0{i}",
                                                     f"{url}ge{a}.t{run}z.pgrb2b.0p50.f0{i}.idx",
                                                     variables,
@@ -1291,7 +1291,7 @@ def _gefs_0p50_secondary_parameters_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin)   
                         
-                    elif i >= 102 and i < (240 + step):
+                    elif i >= 100 and i < (240 + step):
                         _client.byte_range_request(f"{url}ge{a}.t{run}z.pgrb2b.0p50.f{i}",
                                                     f"{url}ge{a}.t{run}z.pgrb2b.0p50.f{i}.idx",
                                                     variables,
@@ -1809,7 +1809,7 @@ def _gefs_0p25_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin) 
                         
-                    elif i >= 10 and i < (99 + step):
+                    elif i >= 10 and i < 100:
                         _client.byte_range_request(f"{url}ge{aa}.t{run}z.pgrb2s.0p25.f0{i}",
                                                     f"{url}ge{aa}.t{run}z.pgrb2s.0p25.f0{i}.idx",
                                                     variables,
@@ -1822,7 +1822,7 @@ def _gefs_0p25_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin)   
                         
-                    elif i >= 102 and i < (240 + step):
+                    elif i >= 100 and i < (240 + step):
                         _client.byte_range_request(f"{url}ge{aa}.t{run}z.pgrb2s.0p25.f{i}",
                                                     f"{url}ge{aa}.t{run}z.pgrb2s.0p25.f{i}.idx",
                                                     variables,
@@ -1879,7 +1879,7 @@ def _gefs_0p25_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin) 
                         
-                    elif i >= 10 and i < (99 + step):
+                    elif i >= 10 and i < 100:
                         _client.byte_range_request(f"{url}ge{a}.t{run}z.pgrb2s.0p25.f0{i}",
                                                     f"{url}ge{a}.t{run}z.pgrb2s.0p25.f0{i}.idx",
                                                     variables,
@@ -1892,7 +1892,7 @@ def _gefs_0p25_client(cat='mean',
                                                     notifications=notifications,
                                                     clear_recycle_bin=clear_recycle_bin)   
                         
-                    elif i >= 102 and i < (240 + step):
+                    elif i >= 100 and i < (240 + step):
                         _client.byte_range_request(f"{url}ge{a}.t{run}z.pgrb2s.0p25.f{i}",
                                                     f"{url}ge{a}.t{run}z.pgrb2s.0p25.f{i}.idx",
                                                     variables,

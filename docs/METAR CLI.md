@@ -8,13 +8,13 @@ METAR Observations Soundings Client
 
 ***Valid Commands***
 
--cr = Clear Recycle Bin (Default=False).
+**-cr** = Clear Recycle Bin (Default=False).
 
 For users who want to ensure old files are completely deleted when automating data retrieval set -cr True.
 Setting -cr True clears your recycle bin with each run of the script. 
 This ensures if any old files are moved to the recycle bin are deleted if they are not already.
 
---proxy = Proxy Server (Default=None).
+**--proxy** = Proxy Server (Default=None).
 
 Client assumes user is not trying to download data through a proxy server.
 

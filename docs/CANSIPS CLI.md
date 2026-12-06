@@ -6,7 +6,7 @@ title: CanSIPS CLI
 
 ***Valid Commands***
 
--t = Type of CanSIPS Data. (Default=forecasts).
+**-t** = Type of CanSIPS Data. (Default=forecasts).
 
 ***Types of CanSIPS Data***
 
@@ -14,7 +14,7 @@ i) forecast
 
 ii) hindcast
 
--c = Category. (Default=none).
+**-c** = Category. (Default=none).
 
 The type of probabilistic category. If not requesting a probabilistic forecast set this to none.
     
@@ -44,9 +44,9 @@ The type of probabilistic category. If not requesting a probabilistic forecast s
   
   'probability > 90th percentile' 
     
--p = Period. The forecast increment (monthly or seasonal [3-month]). Default=monthly.
+**-p** = Period. The forecast increment (monthly or seasonal [3-month]). Default=monthly.
     
--cd = Clear Data (Default=False).
+**-cd** = Clear Data (Default=False).
 
 When set to False the scanner safeguard that prevents repetative downloads is enabled.
 Set -cd False to disable this safety feature.
@@ -55,25 +55,25 @@ WARNING: When this feature is disabled and the user submits too many requests in
 being rate-limited by the data server. If the user gets rate-limited, the user should wait approximately 5-10 minutes and
 retry downloading the data. 
 
--cdir = Custom Directory (Default=none).
+**-cdir** = Custom Directory (Default=none).
 
 If the user wishes to build their own directory to hold the data files set -cdir directory_branch_path. 
 
--cr = Clear Recycle Bin (Default=False).
+**-cr** = Clear Recycle Bin (Default=False).
 
 For users who want to ensure old files are completely deleted when automating data retrieval set -cr True.
 Setting -cr True clears your recycle bin with each run of the script. 
 This ensures if any old files are moved to the recycle bin are deleted if they are not already.
 
--wb = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
+**-wb** = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
 
--eb = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
+**-eb** = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
 
--nb = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
+**-nb** = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
 
--sb = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
+**-sb** = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
 
--v = Variable(Default=geopotential_height) 
+**-v** = Variable(Default=geopotential_height) 
 
 ***Variable List***
 
@@ -95,17 +95,17 @@ This ensures if any old files are moved to the recycle bin are deleted if they a
 
 'v-wind_component'
 
--l = Level (Default=500). The pressure level in hPa or height above ground in meters.         
+**-l** = Level (Default=500). The pressure level in hPa or height above ground in meters.         
     
--ct = Convert Temperature (Default=True).
+**-ct** = Convert Temperature (Default=True).
 
 When set to True any temperature fields are converted from Kelvin to either Celsius or Fahrenheit.
 
--tu = Temperature Units (Default=Celsius).
+**-tu** = Temperature Units (Default=Celsius).
 
 When -ct True this is where you declare the units for temperature to be converted to. 
 
--lt = Level Type. Type of level (i.e. pressure, height above ground etc.). 
+**-lt** = Level Type. Type of level (i.e. pressure, height above ground etc.). 
     
 Default='pressure'.
 
@@ -121,21 +121,21 @@ Default='pressure'.
 
 'mean_sea_level'
 
---process = Process Data. This flag when set to True will process the data in addition to downloading the data. (Default=True)
+**--process** = Process Data. This flag when set to True will process the data in addition to downloading the data. (Default=True)
 
---proxy = Proxy Server (Default=None).
+**--proxy** = Proxy Server (Default=None).
 
 Client assumes user is not trying to download data through a proxy server.
 
 If you are using a proxy server you can define it by using `--proxy https://proxy-server-address:proxy-server-port`
 
---netcdf = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
+**--netcdf** = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
 
 ***Additional Relevant Flags when --netcdf True***
 
---ncdir = Defines the local directory where the netCDF (.nc) file saves to. (Default=CanSIPS/Forecast/NETCDF). 
+**--ncdir** = Defines the local directory where the netCDF (.nc) file saves to. (Default=CanSIPS/Forecast/NETCDF). 
 
---ncfname = Defines the filename for the netCDF (.nc) file. (Default=cansips_forecast.nc)
+**--ncfname** = Defines the filename for the netCDF (.nc) file. (Default=cansips_forecast.nc)
 
 ***Complex Example***
 

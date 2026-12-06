@@ -619,7 +619,6 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 
 ```python
 """
-
 ***********************************************************************************************
 
 
@@ -789,6 +788,11 @@ from wxdata.model_data.cmc.geps.geps import geps
 from wxdata.model_data.cmc.cansips.forecast.cansips_forecast import cansips_forecast
 from wxdata.model_data.cmc.cansips.hindcast.cansips_hindcast import cansips_hindcast
 
+##################
+# Recast Systems #
+##################
+# - WOOF-NAM
+from wxdata.model_data.recast_systems.woof_nam.woof_nam import woof_nam
 
 
 """
@@ -882,6 +886,14 @@ from wxdata.observational_data.radar.nexrad2 import(
     download_current_multi_station_nexrad2_radar_data
 )
 
+# MADIS
+# - Single Station Time Series
+# - Multi-Station Time Series
+from wxdata.observational_data.madis.get_madis_data import(
+    madis_single_station_timeseries,
+    madis_multi_station_timeseries
+)
+
 """
 *********************************************************************************
 
@@ -925,6 +937,9 @@ import wxdata.post_processors.cmc_post_processing as cmc_post_processing
 
 # Real-Time Mesoscale Analysis (RTMA)
 from wxdata.post_processors.rtma_post_processing import process_rtma_data
+
+# WOOF-NAM
+from wxdata.post_processors.woof_nam_post_processing import woof_nam_post_processing
 
 
 """

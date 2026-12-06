@@ -8,22 +8,22 @@ WOOF-NAM Client.
 
 ***Valid Commands***
     
--f = Final Forecast Hour (Default=84).
+**-f** = Final Forecast Hour (Default=84).
  
 The last hour the user wishes to download in the dataset. WOOF-NAM has 84 forecast hours.
 
--cdir = Custom Directory (Default=None).
+**-cdir** = Custom Directory (Default=None).
 
 If the user wishes to build their own directory to hold the data files set -cdir directory_branch_path.
 The default path is f:WOOF-NAM. 
 
--cr = Clear Recycle Bin (Default=False).
+**-cr** = Clear Recycle Bin (Default=False).
 
 For users who want to ensure old files are completely deleted when automating data retrieval set -cr True.
 Setting -cr True clears your recycle bin with each run of the script. 
 This ensures if any old files are moved to the recycle bin are deleted if they are not already.
 
--cd = Clear Data (Default=False).
+**-cd** = Clear Data (Default=False).
 
 When set to False the scanner safeguard that prevents repetative downloads is enabled.
 Set -cd False to disable this safety feature.
@@ -32,7 +32,7 @@ WARNING: When this feature is disabled and the user submits too many requests in
 being rate-limited by the data server. If the user gets rate-limited, the user should wait approximately 5-10 minutes and
 retry downloading the data.   
 
--v = Variables(Default=['geopotential height',
+**-v** = Variables(Default=['geopotential height',
                     'temperature',
                     'relative humidity',
                     'vertical velocity (pressure)',
@@ -177,7 +177,7 @@ The list of variables the user wants to query.
 
 'upward_longwave_radiation_flux'
 
--l = Levels (Default=[1000,
+**-l** = Levels (Default=[1000,
                         925,
                         850,
                         700,
@@ -189,15 +189,15 @@ The list of variables the user wants to query.
 
 The default setting of levels assume height above ground levels are being used and that the category is set to primary.
 
--ct = Convert Temperature (Default=True).
+**-ct** = Convert Temperature (Default=True).
 
 When set to True any temperature fields are converted from Kelvin to either Celsius or Fahrenheit.
 
--tu = Temperature Units (Default=Celsius).
+**-tu** = Temperature Units (Default=Celsius).
 
 When -ct True this is where you declare the units for temperature to be converted to. 
 
--lt = Level Type (Default=height above ground).
+**-lt** = Level Type (Default=height above ground).
 
 This corresponds to the type of level.
                                                             
@@ -241,21 +241,21 @@ This corresponds to the type of level.
 
 'sigma_layer'
 
---process This flag when set to True will process the data in addition to downloading the data. (Default=True)
+**--process** This flag when set to True will process the data in addition to downloading the data. (Default=True)
 
---proxy = Proxy Server (Default=None).
+**--proxy** = Proxy Server (Default=None).
 
 Client assumes user is not trying to download data through a proxy server.
 
 If you are using a proxy server you can define it by using `--proxy https://proxy-server-address:proxy-server-port`
 
---netcdf = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
+**--netcdf** = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
 
 ***Additional Relevant Flags when --netcdf True***
 
---ncdir = Defines the local directory where the netCDF (.nc) file saves to. (Default=WOOF-NAM/NETCDF). 
+**--ncdir** = Defines the local directory where the netCDF (.nc) file saves to. (Default=WOOF-NAM/NETCDF). 
 
---ncfname = Defines the filename for the netCDF (.nc) file. (Default=woof_nam.nc)
+**--ncfname** = Defines the filename for the netCDF (.nc) file. (Default=woof_nam.nc)
 
 ***Complex Example***
 

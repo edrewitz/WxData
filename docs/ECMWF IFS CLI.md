@@ -9,7 +9,7 @@ title: ECMWF IFS CLI
 
 ***IMPORTANT: All Default Settings are geared towards IFS Deterministic***
 
--t = Type of ECMWF IFS Data. (Default='d').
+**-t** = Type of ECMWF IFS Data. (Default='d').
 
 ***Here are the various commands for the different ECMWF IFS Model Options***
 
@@ -29,13 +29,13 @@ title: ECMWF IFS CLI
 
 -hwe = High Resolution Wave IFS Ensemble (0.10x0.10 Degree)
 
--f = Final Forecast Hour (Default=360).
+**-f** = Final Forecast Hour (Default=360).
 
 00z & 12z Runs Have 360 hours
 
 06z & 18z Runs Have 144 hours
 
--s = Source (Default=ecmwf). 
+**-s** = Source (Default=ecmwf). 
 
 Selects the primary data server to use.
 If the primary server is unavailable the client will rotate and try other servers.
@@ -48,25 +48,25 @@ aws - Amazon Web Services
 
 google - Google Cloud Servers
 
--cdir = Custom Directory (Default=None).
+**-cdir** = Custom Directory (Default=None).
 
 If the user wishes to build their own directory to hold the data files set -cdir directory_branch_path.
 
--cr = Clear Recycle Bin (Default=False).
+**-cr** = Clear Recycle Bin (Default=False).
 
 For users who want to ensure old files are completely deleted when automating data retrieval set -cr True.
 Setting -cr True clears your recycle bin with each run of the script. 
 This ensures if any old files are moved to the recycle bin are deleted if they are not already.
 
--wb = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
+**-wb** = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
 
--eb = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
+**-eb** = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
 
--nb = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
+**-nb** = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
 
--sb = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
+**-sb** = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
 
--v = Variables(Default=['geopotential_height', 'specific humidity', 'temperature', 'relative_humidity', 'u-component_of_wind', 'v-component_of_wind']) 
+**-v** = Variables(Default=['geopotential_height', 'specific humidity', 'temperature', 'relative_humidity', 'u-component_of_wind', 'v-component_of_wind']) 
                  
 The list of variables the user wants to query.
 
@@ -192,21 +192,21 @@ Here is a sample of how to query geopotential height and temperature at 500mb `w
 
 'mean_wave_period'
   
--ct = Convert Temperature (Default=True).
+**-ct** = Convert Temperature (Default=True).
 
 When set to True any temperature fields are converted from Kelvin to either Celsius or Fahrenheit.
 
--tu = Temperature Units (Default=Celsius).
+**-tu** = Temperature Units (Default=Celsius).
 
 When -ct True this is where you declare the units for temperature to be converted to. 
 
--l = Levels (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 1150, 100, 50])
+**-l** = Levels (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 1150, 100, 50])
                       
 Here is a sample of how to query geopotential height and temperature at 850 and 500mb 
 
 `wxdata-ecmwf ifs latest -v geopotential_height -v temperature -l 850 -l 500`
 
--lt = Level Type (Default=pressure).
+**-lt** = Level Type (Default=pressure).
 
 This corresponds to the type of level.
 
@@ -218,21 +218,21 @@ surface
 
 soil
 
---process This flag when set to True will process the data in addition to downloading the data. (Default=True)
+**--process** This flag when set to True will process the data in addition to downloading the data. (Default=True)
 
---proxy = Proxy Server (Default=None).
+**--proxy** = Proxy Server (Default=None).
 
 Client assumes user is not trying to download data through a proxy server.
 
 If you are using a proxy server you can define it by using `--proxy https://proxy-server-address:proxy-server-port`
 
---netcdf = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
+**--netcdf** = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
 
 **Additional Relevant Flags when --netcdf True**
 
---ncdir = Defines the local directory where the netCDF (.nc) file saves to. (Default=ECMWF IFS/NETCDF). 
+**--ncdir** = Defines the local directory where the netCDF (.nc) file saves to. (Default=ECMWF IFS/NETCDF). 
 
---ncfname = Defines the filename for the netCDF (.nc) file. (Default=ecmwf_ifs.nc)
+**--ncfname** = Defines the filename for the netCDF (.nc) file. (Default=ecmwf_ifs.nc)
 
 ***Complex Example***
 

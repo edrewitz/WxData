@@ -6,7 +6,7 @@ title: NDFD CLI
     
 ***Valid Commands***
 
--v = Variable. 
+**-v** = Variable. 
 
 Select the variable you would like to download.
 
@@ -88,7 +88,7 @@ warnings
 
 weather  
 
--r = Region. 
+**-r** = Region. 
 
 This is the region the data is in.
     
@@ -96,27 +96,27 @@ Use the 2-letter state identifier or use conus for CONUS.
 
 Defaults to CONUS.
 
--s = Source. 
+**-s** = Source. 
 
 Default=noaa which is for NOAA/NWS/FTP - set to aws to switch to Amazon Web Services.
 
--cr = Clear Recycle Bin. (Default=False)
+**-cr** = Clear Recycle Bin. (Default=False)
 
 To clear your recycle bin with each run of the script set to True.
 
--e = Include Extended Forecast Grids. (Default=True)
+**-e** = Include Extended Forecast Grids. (Default=True)
 
 Set to True to include the grids for the extended forecast. 
     
 Set to False for SPC Outlooks where there are no external forecast grids. 
 
--n = Notifications. (Default="on")
+**-n** = Notifications. (Default="on")
 
 Set to "on" to recieve notifications about your download. 
     
 To turn off set -n off
 
---proxy = Proxy URL (e.g., `https://proxy-address:proxy-port`). Default: no proxy.
+**--proxy** = Proxy URL (e.g., `https://proxy-address:proxy-port`). Default: no proxy.
 
 ***Examples***
 

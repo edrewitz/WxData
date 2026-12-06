@@ -178,7 +178,7 @@ def pixel_query(ds,
     try:
         ds = ds.metpy.parse_cf()
     except Exception as e:
-        ds.metpy.assign_crs(grid_mapping_name=grid_mapping_name)
+        ds = ds.metpy.assign_crs(grid_mapping_name=grid_mapping_name)
 
     if has_xy_dims == True:
         ds = ds.set_xindex(
@@ -277,7 +277,7 @@ def line_query(ds,
     try:
         ds = ds.metpy.parse_cf()
     except Exception as e:
-        ds.metpy.assign_crs(grid_mapping_name=grid_mapping_name)
+        ds = ds.metpy.assign_crs(grid_mapping_name=grid_mapping_name)
     
     sfc_pressure = (ds[surface_pressure_key][:]) / 100
     

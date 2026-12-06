@@ -1,7 +1,7 @@
 ---
-title: Open-Meteo API RRFS CONUS
+title: Open-Meteo API RRFS North America
 ---
-#  Open-Meteo API RRFS CONUS
+#  Open-Meteo API RRFS North America
 
 ```python
 def rrfs_north_america_hourly_point_forecast(latitude,

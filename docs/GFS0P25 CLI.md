@@ -6,18 +6,18 @@ title: GFS0P25 CLI
 
 ***Archived Required Commands***
 
--d = Date. The date of the model run in the format of YYYY-mm-dd.
+**-d** = Date. The date of the model run in the format of YYYY-mm-dd.
 
     (i.e. December 25th, 2025 should be entered as -d 2025-12-25)
     
--r = Run. The model runtime in UTC (0, 6, 12, 18). 
+**-r** = Run. The model runtime in UTC (0, 6, 12, 18). 
 
     (i.e. for the 12z run set -r 12)
 
 
 ***Globally Valid Commands (valid for both "latest" and "archived")***
     
--t = Type (Default=primary).
+**-t** = Type (Default=primary).
 
 This determines the type of variables and levels.
 
@@ -27,11 +27,11 @@ This determines the type of variables and levels.
 
 2) secondary
 
--f = Final Forecast Hour (Default=384).
+**-f** = Final Forecast Hour (Default=384).
  
 The last hour the user wishes to download in the dataset. GFS0P25 has 384 forecast hours.
 
--s = Source (Default=noaa). 
+**-s** = Source (Default=noaa). 
 
 Selects the primary data server to use.
 If the primary server is unavailable the client will rotate and try other servers.
@@ -50,26 +50,26 @@ aws - Amazon Web Services
 
 google - Google Cloud Servers
 
--cdir = Custom Directory (Default=None).
+**-cdir** = Custom Directory (Default=None).
 
 If the user wishes to build their own directory to hold the data files set -cdir directory_branch_path.
 The default path is f:GFS0P25/ATMOSPHERIC. 
 
--cr = Clear Recycle Bin (Default=False).
+**-cr** = Clear Recycle Bin (Default=False).
 
 For users who want to ensure old files are completely deleted when automating data retrieval set -cr True.
 Setting -cr True clears your recycle bin with each run of the script. 
 This ensures if any old files are moved to the recycle bin are deleted if they are not already.
 
--wb = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
+**-wb** = Western Bound - The western bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=-180)
 
--eb = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
+**-eb** = Eastern Bound - The eastern bound for subsetting the data range is from -180 to 180 degrees longitude. (Default=180)
 
--nb = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
+**-nb** = Northern Bound - The northern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=90)
 
--sb = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
+**-sb** = Southern Bound - The southern bound for subsetting the data range is from -90 to 90 degrees latitude. (Default=-90)
 
--v = Variables(Default=['geopotential_height', 'temperature', 'relative_humidity', 'u-component_of_wind', 'v-component_of_wind']) 
+**-v** = Variables(Default=['geopotential_height', 'temperature', 'relative_humidity', 'u-component_of_wind', 'v-component_of_wind']) 
                    
 The list of variables the user wants to query.
 
@@ -301,19 +301,19 @@ vertical_velocity_(pressure)
 
 vertical_speed_shear
 
--l = Levels (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 100, 50, 10])
+**-l** = Levels (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 100, 50, 10])
 
 The default setting of levels assume pressure levels are being used and that the category is set to primary.
 
--ct = Convert Temperature (Default=True).
+**-ct** = Convert Temperature (Default=True).
 
 When set to True any temperature fields are converted from Kelvin to either Celsius or Fahrenheit.
 
--tu = Temperature Units (Default=Celsius).
+**-tu** = Temperature Units (Default=Celsius).
 
 When -ct True this is where you declare the units for temperature to be converted to. 
 
--lt = Level Type (Default=pressure).
+**-lt** = Level Type (Default=pressure).
 
 This corresponds to the type of level.
 
@@ -381,25 +381,25 @@ pressure_above_ground
 
 potential_vorticity_surface
 
---process This flag when set to True will process the data in addition to downloading the data. (Default=True)
+**--process** This flag when set to True will process the data in addition to downloading the data. (Default=True)
 
---proxy = Proxy Server (Default=None).
+**--proxy** = Proxy Server (Default=None).
 
 Client assumes user is not trying to download data through a proxy server.
 
 If you are using a proxy server you can define it by using `--proxy https://proxy-server-address:proxy-server-port`
 
---netcdf = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
+**--netcdf** = Converts GRIB data into netCDF4 and saves a netCDF (.nc) file. (Default=False). Set to True to create netCDF files.
 
 ***Additional Relevant Flags when --netcdf True***
 
---ncdir = Defines the local directory where the netCDF (.nc) file saves to. (Default=GFS0P25/NETCDF). 
+**--ncdir** = Defines the local directory where the netCDF (.nc) file saves to. (Default=GFS0P25/NETCDF). 
 
---ncfname = Defines the filename for the netCDF (.nc) file. (Default=gfs_0p25.nc)
+**--ncfname** = Defines the filename for the netCDF (.nc) file. (Default=gfs_0p25.nc)
 
 ***Commands Only Valid for "latest"***
 
--cd = Clear Data (Default=False).
+**-cd** = Clear Data (Default=False).
 
 ***Only for wxdata-gfs 0p25 latest***
 

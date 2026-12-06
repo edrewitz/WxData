@@ -28,9 +28,9 @@ title: MADIS CLI
     
 ***Universal Commands***
 
-**-s** = Start Time. Start Time in 'YYYY-mm-dd HH:MM' format
+**-s** = Start Time. Start Time in `YYYY-mm-dd_HH:MM` format
 
-**-e** = End Time. End Time in 'YYYY-mm-dd HH:MM' format
+**-e** = End Time. End Time in `YYYY-mm-dd_HH:MM` format
 
 **-i** = Interval. Default=5. 
         
@@ -583,4 +583,10 @@ When -ct True this is where you declare the units for temperature to be converte
 Client assumes user is not trying to download data through a proxy server.
 
 If you are using a proxy server you can define it by using `--proxy https://proxy-server-address:proxy-server-port`
+
+**Examples**
+
+1) Download KLAX 5-Minute Observations from 11/01/2026 00:00 UTC through 12/01/2026 00:00 UTC
+
+   `wxdata-madis fetch single -sid klax -s 2026-11-01_00:00 -e 2026-12-01_00:00`
     

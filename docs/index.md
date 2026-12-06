@@ -253,10 +253,15 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 1. [Archived RTMA](https://edrewitz.github.io/WxData/Archived%20RTMA)
 
 ***NEXRAD II Radar Data***
-1. [Archived NEXRAD II Radar Data]()
+1. [Archived NEXRAD II Single Station Radar Data](https://edrewitz.github.io/WxData/Archived%20NEXRAD%20II%20Single%20Station)
+2. [Archived NEXRAD II Multi Station Radar Data](https://edrewitz.github.io/WxData/Archived%20NEXRAD%20II%20Multi%20Station)
 
 ***Observed Atmospheric Soundings***
 1. [University Of Wyoming Soundings](https://edrewitz.github.io/WxData/wyoming_soundings)
+
+***MADIS QC Station Observation Time Series***
+1. [Single Station Time Series](https://edrewitz.github.io/WxData/madis%20single%20station)
+2. [Multi Station Time Series](https://edrewitz.github.io/WxData/madis%20multi%20station)
 
 
 [***Return To Table Of Contents***](https://edrewitz.github.io/WxData/#table-of-contents)
@@ -314,6 +319,9 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 
 ***METAR Observations***
 1. [METAR Observations](https://edrewitz.github.io/WxData/METAR%20CLI)
+
+***MADIS QC Station Observation Time Series***
+1. [MADIS](https://edrewitz.github.io/WxData/MADIS%20CLI)
 
 
 
@@ -442,6 +450,9 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 4. [AIGEFS](https://edrewitz.github.io/WxData/open%20meteo%20api%20noaa%20aigefs)
 5. [HGEFS](https://edrewitz.github.io/WxData/open%20meteo%20api%20noaa%20hgefs)
 6. [NBM](https://edrewitz.github.io/WxData/open%20meteo%20api%20noaa%20nbm)
+7. [RRFS North America](https://edrewitz.github.io/WxData/open%20meteo%20api%20noaa%20rrfs%20north%20america)
+8. [RRFS CONUS](https://edrewitz.github.io/WxData/open%20meteo%20api%20noaa%20rrfs%20conus)
+9. [RRFS CONUS 15-Minute](https://edrewitz.github.io/WxData/open%20meteo%20api%20noaa%20rrfs%20conus%2015%20minute)
 
 ***European Centre for Medium-Range Weather Forecasts (ECMWF)***
 1. [IFS](https://edrewitz.github.io/WxData/open%20meteo%20api%20ecmwf%20ifs)
@@ -555,44 +566,46 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 
 **Real-Time Data Server List**
 
-| Client | NOAA/NCEP/NOMADS | ECMWF Open-Data | Amazon Web Services | Google Cloud | NOAA/NWS/FTP | MSC Open Data | University of Wyoming | NOAA/AWC | USDA/FEMS |
-| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |  
-| GFS0P25  |Y|N|Y|Y|N|N|N|N|N|
-| GFS0P25 Secondary Levels & Parameters  |Y|N|Y|Y|N|N|N|N|N| 
-| GFS0P50  |Y|N|Y|Y|N|N|N|N|N|
-| GEFS0P50  |Y|N|Y|Y|N|N|N|N|N|
-| GEFS0P50 Secondary Levels & Parameters  |Y|N|Y|Y|N|N|N|N|N|
-| GEFS0P25  |Y|N|Y|Y|N|N|N|N|N|
-| ECMWF IFS |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF High Resolution IFS |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF IFS Ensemble |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF High Resolution IFS Ensemble |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF IFS Wave |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF High Resolution IFS Wave |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF IFS Wave Ensemble |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF High Resolution IFS Wave Ensemble |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF AIFS |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF AIFS Ensemble |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF AIFS Wave |N|Y|Y|Y|N|N|N|N|N|
-| ECMWF AIFS Wave Ensemble |N|Y|Y|Y|N|N|N|N|N|
-| NOAA/NWS NDFD Grids |N|N|Y|N|Y|N|N|N|N|
-| RTMA |Y|N|Y|N|N|N|N|N|N|
-| AIGFS |Y|N|Y|N|N|N|N|N|N|
-| AIGEFS Pressure Members |Y|N|Y|N|N|N|N|N|N|
-| AIGEFS Surface Members |Y|N|Y|N|N|N|N|N|N|
-| AIGEFS Single (Ensemble Statistics) |Y|N|N|N|N|N|N|N|N|
-| HGEFS |Y|N|N|N|N|N|N|N|N|
-| CFS |Y|N|Y|N|N|N|N|N|N|
-| GDPS |N|N|N|N|N|Y|N|N|N|
-| RDPS |N|N|N|N|N|Y|N|N|N|
-| HRDPS |N|N|N|N|N|Y|N|N|N|
-| GEPS |N|N|N|N|N|Y|N|N|N|
-| CanSIPS |N|N|N|N|N|Y|N|N|N|
-| NEXRAD II Radar |N|N|Y|N|N|N|N|N|N| 
-| Observed Soundings |N|N|N|N|N|N|Y|N|N|
-| METAR Observations |N|N|N|N|N|N|N|Y|N|
-| RAWS Observations & Forecasts |N|N|N|N|N|N|N|N|Y|
-| NFDRS Data |N|N|N|N|N|N|N|N|Y|
+| Client | NOAA/NCEP/NOMADS | ECMWF Open-Data | Amazon Web Services | Google Cloud | NOAA/NWS/FTP | MSC Open Data | University of Wyoming | NOAA/AWC | USDA/FEMS | NOAA MADIS |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |   
+| GFS0P25  |Y|N|Y|Y|N|N|N|N|N|N|
+| GFS0P25 Secondary Levels & Parameters  |Y|N|Y|Y|N|N|N|N|N|N| 
+| GFS0P50  |Y|N|Y|Y|N|N|N|N|N|N|
+| GEFS0P50  |Y|N|Y|Y|N|N|N|N|N|N|
+| GEFS0P50 Secondary Levels & Parameters  |Y|N|Y|Y|N|N|N|N|N|N|
+| GEFS0P25  |Y|N|Y|Y|N|N|N|N|N|N|
+| ECMWF IFS |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF High Resolution IFS |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF IFS Ensemble |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF High Resolution IFS Ensemble |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF IFS Wave |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF High Resolution IFS Wave |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF IFS Wave Ensemble |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF High Resolution IFS Wave Ensemble |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF AIFS |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF AIFS Ensemble |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF AIFS Wave |N|Y|Y|Y|N|N|N|N|N|N|
+| ECMWF AIFS Wave Ensemble |N|Y|Y|Y|N|N|N|N|N|N|
+| NOAA/NWS NDFD Grids |N|N|Y|N|Y|N|N|N|N|N|
+| RTMA |Y|N|Y|N|N|N|N|N|N|N|
+| AIGFS |Y|N|Y|N|N|N|N|N|N|N|
+| AIGEFS Pressure Members |Y|N|Y|N|N|N|N|N|N|N|
+| AIGEFS Surface Members |Y|N|Y|N|N|N|N|N|N|N|
+| AIGEFS Single (Ensemble Statistics) |Y|N|N|N|N|N|N|N|N|N|
+| HGEFS |Y|N|N|N|N|N|N|N|N|N|
+| CFS |Y|N|Y|N|N|N|N|N|N|N|
+| GDPS |N|N|N|N|N|Y|N|N|N|N|
+| RDPS |N|N|N|N|N|Y|N|N|N|N|
+| HRDPS |N|N|N|N|N|Y|N|N|N|N|
+| GEPS |N|N|N|N|N|Y|N|N|N|N|
+| CanSIPS |N|N|N|N|N|Y|N|N|N|N|
+| NEXRAD II Radar |N|N|Y|N|N|N|N|N|N|N| 
+| Observed Soundings |N|N|N|N|N|N|Y|N|N|N|
+| METAR Observations |N|N|N|N|N|N|N|Y|N|N|
+| RAWS Observations & Forecasts |N|N|N|N|N|N|N|N|Y|N|
+| NFDRS Data |N|N|N|N|N|N|N|N|Y|N|
+| MADIS Single Station Time Series |N|N|N|N|N|N|N|N|N|Y|
+| MADIS Multi Station Time Series |N|N|N|N|N|N|N|N|N|Y|
 
 **Archived Data Server List**
 

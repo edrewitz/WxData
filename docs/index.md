@@ -432,6 +432,8 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 
 1 [run_external_scripts](https://edrewitz.github.io/WxData/run_external_scripts)
 
+2. [commit_and_push](https://edrewitz.github.io/WxData/commit%20and%20push)
+
 
 [***Return To Table Of Contents***](https://edrewitz.github.io/WxData/#table-of-contents)
 
@@ -631,7 +633,6 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 ## Importing Functions from WxData
 
 ```python
-"""
 ***********************************************************************************************
 
 
@@ -985,6 +986,9 @@ from wxdata.utils.tools import(
 
 # This function executes a list of Python scripts in the order the user lists them
 from wxdata.utils.scripts import run_external_scripts
+
+# This function commmits and pushes folders to GitHub
+from wxdata.utils.git import commit_and_push
 
 # This function transforms an xarray.array in GRIB2 format to netCDF4 format and writes a netCDF (.nc) file to a user-specified file path. 
 from wxdata.utils.transforms import grib_to_netcdf

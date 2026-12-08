@@ -26,3 +26,4 @@ from wxdata.utils.exceptions import *
 from wxdata.utils.scripts import run_external_scripts
 from wxdata.utils.progress_bar import progress_bar
 from wxdata.utils.transforms import grib_to_netcdf
+from wxdata.utils.git import commit_and_push

@@ -9,7 +9,7 @@ def commit_and_push(folder_path,
                     retries=3):
 ```
 
-This function commits the contents of a folder to GitHub
+This function commits and pushes the contents of a folder to GitHub
 
 Required Arguments:
 

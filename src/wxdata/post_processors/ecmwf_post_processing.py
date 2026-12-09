@@ -132,8 +132,13 @@ def ecmwf_ifs_post_processing(path,
                             coords='minimal', 
                             engine='cfgrib', 
                             compat='override', 
-                            decode_timedelta=False).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                        latitude=slice(northern_bound, southern_bound, 1))
+                            decode_timedelta=False).sortby("latitude")
+    
+        ds0 = ds0.sel(
+            longitude=slice(western_bound, eastern_bound),
+            latitude=slice(southern_bound, northern_bound),
+        )
+
     except Exception as e:
         pass
     
@@ -145,8 +150,12 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False, 
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':49}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                        latitude=slice(northern_bound, southern_bound, 1))
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':49}).sortby("latitude")
+        
+        ds1 = ds1.sel(
+            longitude=slice(western_bound, eastern_bound),
+            latitude=slice(southern_bound, northern_bound),
+        )
     
     except Exception as e:
         pass
@@ -159,8 +168,11 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228246}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                       latitude=slice(northern_bound, southern_bound, 1))
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228246}).sortby("latitude")
+        ds2 = ds2.sel(
+            longitude=slice(western_bound, eastern_bound),
+            latitude=slice(southern_bound, northern_bound),
+        )
     
     except Exception as e:
         pass
@@ -173,9 +185,13 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228247}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                       latitude=slice(northern_bound, southern_bound, 1))
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228247}).sortby("latitude")
         
+        
+        ds3 = ds3.sel(
+            longitude=slice(western_bound, eastern_bound),
+            latitude=slice(southern_bound, northern_bound),
+        )
     except Exception as e:
         pass
     
@@ -187,8 +203,14 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':168}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                    latitude=slice(northern_bound, southern_bound, 1))
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':168}).sortby("latitude")
+    
+    
+    
+        ds4 = ds4.sel(
+            longitude=slice(western_bound, eastern_bound),
+            latitude=slice(southern_bound, northern_bound)
+        )
     except Exception as e:
         pass
     
@@ -200,8 +222,12 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':167}).sel(longitude=slice(western_bound, eastern_bound, 1), 
-                                                                                                    latitude=slice(northern_bound, southern_bound, 1))
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':167}).sortby("latitude")
+        
+        ds5 = ds5.sel(
+            longitude=slice(western_bound, eastern_bound),
+            latitude=slice(southern_bound, northern_bound)
+        )
     except Exception as e:
         pass
     

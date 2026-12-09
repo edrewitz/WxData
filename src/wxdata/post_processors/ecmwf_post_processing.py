@@ -132,7 +132,8 @@ def ecmwf_ifs_post_processing(path,
                             coords='minimal', 
                             engine='cfgrib', 
                             compat='override', 
-                            decode_timedelta=False).sortby("latitude")
+                            decode_timedelta=False, 
+                            backend_kwargs={"indexpath": ""}).sortby("latitude")
     
         ds0 = ds0.sel(
             longitude=slice(western_bound, eastern_bound),
@@ -150,7 +151,8 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False, 
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':49}).sortby("latitude")
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':49}, 
+                            backend_kwargs={"indexpath": ""}).sortby("latitude")
         
         ds1 = ds1.sel(
             longitude=slice(western_bound, eastern_bound),
@@ -168,7 +170,8 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228246}).sortby("latitude")
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228246}, 
+                            backend_kwargs={"indexpath": ""}).sortby("latitude")
         ds2 = ds2.sel(
             longitude=slice(western_bound, eastern_bound),
             latitude=slice(southern_bound, northern_bound),
@@ -185,7 +188,8 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228247}).sortby("latitude")
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':228247}, 
+                            backend_kwargs={"indexpath": ""}).sortby("latitude")
         
         
         ds3 = ds3.sel(
@@ -203,7 +207,8 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':168}).sortby("latitude")
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':168}, 
+                            backend_kwargs={"indexpath": ""}).sortby("latitude")
     
     
     
@@ -222,7 +227,8 @@ def ecmwf_ifs_post_processing(path,
                             engine='cfgrib', 
                             compat='override', 
                             decode_timedelta=False,
-                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':167}).sortby("latitude")
+                            filter_by_keys={'typeOfLevel': 'heightAboveGround', 'paramId':167}, 
+                            backend_kwargs={"indexpath": ""}).sortby("latitude")
         
         ds5 = ds5.sel(
             longitude=slice(western_bound, eastern_bound),

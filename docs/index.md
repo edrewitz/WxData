@@ -430,7 +430,7 @@ ii) Set up a new environment with an earlier version of Python (must be Python >
 
 ***Running External Python Scripts In Your Workflow***
 
-1 [run_external_scripts](https://edrewitz.github.io/WxData/run_external_scripts)
+1. [run_external_scripts](https://edrewitz.github.io/WxData/run_external_scripts)
 
 2. [commit_and_push](https://edrewitz.github.io/WxData/commit%20and%20push)
 

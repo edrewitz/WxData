@@ -200,7 +200,7 @@ When set to True any temperature fields are converted from Kelvin to either Cels
 
 When -ct True this is where you declare the units for temperature to be converted to. 
 
-**-l** = Levels (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 1150, 100, 50])
+**-l** = Levels (Default=[1000, 925, 850, 700, 500, 400, 300, 250, 200, 150, 100, 50])
                       
 Here is a sample of how to query geopotential height and temperature at 850 and 500mb 
 

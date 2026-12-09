@@ -25,7 +25,7 @@ def get_levels(levels):
     
     levs = []
     for l in levels:
-        if l not in pressure_levels:
+        if int(l) not in pressure_levels:
             print(f"{l} hPa is not a valid level - Skipping")
         else:
             levs.append(l)

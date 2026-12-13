@@ -161,7 +161,7 @@ These ECMWF end-to-end clients can download ECMWF data from the following source
                     
     The list of variable names in plain-language. 
 
-    ***Variables***
+  ***Variables***
 
   ```python
   'Geopotential (step 0)'
